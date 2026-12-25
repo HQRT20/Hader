@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاضر — Hader | منظومة الأستاذ الجامعي الذكية</title>
+  <meta name="description" content="حاضر (Hader) — منظومة ذكية لإدارة حضور الطلبة ومتابعة الإنذارات والرسوب وإصدار سجلات القسم المنظمة بضغطة زر. يعمل 100% دون إنترنت." />
+  <meta property="og:title" content="حاضر — Hader | منظومة الأستاذ الجامعي الذكية" />
+  <meta property="og:description" content="منظومة ذكية لإدارة حضور الطلبة، حساب الإنذارات والرسوب تلقائياً، وتصدير سجلات القسم الرسمية بضغطة زر — أوفلاين 100%." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#040507" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'none';" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Ambient Liquid Glass Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-emerald"></div>
+    <div class="orb orb-blue"></div>
+    <div class="orb orb-amber"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Floating Glass Navbar -->
+  <header class="navbar-wrap">
+    <nav class="navbar glass-panel">
+      <a href="#hero" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="url(#haderGrad)" />
+            <path d="M10.5 11V25M10.5 18H19.5M19.5 11V18" stroke="#040706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M18 22.5L21.3 25.5L27 18.5" stroke="#040706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="haderGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#34D399" />
+                <stop offset="1" stop-color="#059669" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>حاضر</strong>
+          <small>Hader</small>
+        </span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#problem">المشكلة</a></li>
+        <li><a href="#solution">الحل</a></li>
+        <li><a href="#penalties">العقوبات</a></li>
+        <li><a href="#preview">المعاينة والتصدير</a></li>
+        <li><a href="#privacy">الخصوصية</a></li>
+        <li><a href="#faq">الأسئلة الشائعة</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#solution" class="btn-glass-emerald btn-sm">كيف يعمل</a>
+
+        <!-- Downward Expanding Morphing Lines -> Share Site Drawer -->
+        <div class="share-morph-wrap" id="shareMorphWrap">
+          <button type="button" class="morph-lines-btn" id="morphLinesBtn" aria-label="خيارات المشاركة" aria-expanded="false">
+            <span class="mline mline-1"></span>
+            <span class="mline mline-2"></span>
+            <span class="mline mline-3"></span>
+          </button>
+          <div class="share-dropdown-panel" id="shareDropdownPanel">
+            <button type="button" class="share-action-pill" id="shareSiteBtn" aria-label="مشاركة الموقع">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+              <span id="shareSiteLabel">مشاركة الموقع</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- SLIDE 1: HERO SECTION                                               -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <section id="hero" class="section hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="pill-badge badge-emerald">
+            <span class="pulse-dot"></span>
+            تطبيق الأستاذ الجامعي • أوفلاين 100%
+          </div>
+
+          <h1 class="hero-title">
+            حاضر <span class="title-dash">—</span> <span class="gradient-emerald">Hader</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            منظومة ذكية لإدارة حضور الطلبة ومتابعة الإنذارات والرسوب، وإصدار سجلات القسم المنظمة بضغطة زر.
+          </p>
+
+          <div class="hero-pills">
+            <span class="feature-chip chip-emerald">استيراد وتصدير Word</span>
+            <span class="feature-chip chip-amber">حساب العقوبات تلقائياً</span>
+            <span class="feature-chip chip-blue">تشفير محلي كامل</span>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#solution" class="btn-solid-emerald">استكشف كيف يعمل</a>
+            <a href="#preview" class="btn-glass-outline">معاينة التطبيق</a>
+          </div>
+
+          <div class="hero-stats glass-panel-subtle">
+            <div class="stat-item">
+              <strong class="stat-num" data-target="100" data-suffix="%">0%</strong>
+              <span>يعمل دون إنترنت</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <strong class="stat-num" data-target="3" data-suffix=" خطوات">0</strong>
+              <span>من الاستيراد للتصدير</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <strong class="stat-num" data-target="20" data-suffix=" د">0</strong>
+              <span>تذكير قبل المحاضرة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal delay-1">
+          <div class="phone-stage" id="heroPhoneStage">
+            <div class="phone-glow"></div>
+            <div class="phone-mockup glass-frame zoomable-phone" data-tilt data-lightbox-caption="واجهة تطبيق حاضر الرئيسية">
+              <div class="phone-notch"></div>
+              <img src="assets/screen-home.png" alt="واجهة تطبيق حاضر الرئيسية" id="heroPhoneImg" />
+              <span class="zoom-hint" aria-hidden="true">اضغط للتكبير</span>
+            </div>
+
+            <!-- Interactive Screen Switcher Pills -->
+            <div class="screen-switcher glass-panel">
+              <button class="switch-btn active" data-img="assets/screen-home.png" data-caption="الشاشة الرئيسية">السكشنات</button>
+              <button class="switch-btn" data-img="assets/screen-detail.png" data-caption="إدارة الطلبة والبلانك">إدارة السكشن</button>
+              <button class="switch-btn" data-img="assets/screen-penalties.png" data-caption="محرك العقوبات الذكي">العقوبات</button>
+              <button class="switch-btn" data-img="assets/screen-preview.png" data-caption="معاينة البلانك الحية">المعاينة</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- SLIDE 2: THE REAL PROBLEM                                           -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <section id="problem" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="header-accent accent-crimson"></div>
+          <div>
+            <span class="pill-badge badge-crimson">المشكلة الواقعية</span>
+            <h2 class="section-title">لماذا يحتاج الأستاذ الجامعي إلى «حاضر»؟</h2>
+            <p class="section-subtitle">التحديات اليومية التي تستهلك وقت الأستاذ وتُربك دقة السجلات في القاعات الدراسية</p>
+          </div>
+        </div>
+
+        <div class="cards-grid-2">
+          <article class="glass-card card-crimson reveal">
+            <div class="card-accent-bar bar-crimson"></div>
+            <div class="card-num num-crimson">01</div>
+            <h3>فوضى الورق وإعادة النقل اليدوي</h3>
+            <p>تسجيل الحضور على أوراق متفرقة ثم تفريغ أسماء الغائبين يدوياً داخل ملف Word يستنزف ساعات أسبوعياً ويزيد احتمال الخطأ.</p>
+          </article>
+
+          <article class="glass-card card-crimson reveal delay-1">
+            <div class="card-accent-bar bar-crimson"></div>
+            <div class="card-num num-crimson">02</div>
+            <h3>تعقيد حساب نسب الإنذار والرسوب</h3>
+            <p>تداخل الغياب بعذر وبدون عذر، واختلاف ساعات المواد والكورسات يجعل الحساب الدقيق للنسب (5%، 7%، 10%، 15%) مرهقاً جداً.</p>
+          </article>
+
+          <article class="glass-card card-crimson reveal delay-2">
+            <div class="card-accent-bar bar-crimson"></div>
+            <div class="card-num num-crimson">03</div>
+            <h3>صعوبة الإنذار المبكر للطلبة</h3>
+            <p>متابعة نسب الغياب يدوياً لأعداد كبيرة من الطلبة تجعل تنبيه المقتربين من حد الرسوب في الوقت المناسب أمراً صعباً.</p>
+          </article>
+
+          <article class="glass-card card-crimson reveal delay-3">
+            <div class="card-accent-bar bar-crimson"></div>
+            <div class="card-num num-crimson">04</div>
+            <h3>ضغط التسليم الشهري والكتب الرسمية</h3>
+            <p>تجهيز كشوفات الحضور الشهرية وكتب الإنذار الرسمية للطلبة وإعادة تنسيق الجداول العربية يأخذ جهداً إدارياً متكرراً.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- SLIDE 3: THE SMART SOLUTION (3 STEPS)                               -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <section id="solution" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="header-accent accent-emerald"></div>
+          <div>
+            <span class="pill-badge badge-emerald">الحل الذكي</span>
+            <h2 class="section-title">كيف يحل «حاضر» المشكلة في 3 خطوات بسيطة؟</h2>
+            <p class="section-subtitle">سير عمل سلس صُمم خصيصاً ليتوافق مع آلية الكليات والجامعات العراقية</p>
+          </div>
+        </div>
+
+        <div class="steps-grid-3">
+          <article class="glass-card step-card step-blue reveal">
+            <div class="step-top">
+              <span class="pill-badge badge-blue">الخطوة 1</span>
+              <span class="step-icon icon-blue" aria-hidden="true">📄</span>
+            </div>
+            <h3>استيراد ملف القسم (.docx)</h3>
+            <p>يستورد التطبيق ملف Word الرسمي للقسم مباشرة، يقرأ أسماء الطلبة وتسلسلاتهم تلقائياً، ويحفظ الملف كقالب جاهز للملء.</p>
+            <div class="step-line line-blue"></div>
+          </article>
+
+          <article class="glass-card step-card step-emerald reveal delay-1">
+            <div class="step-top">
+              <span class="pill-badge badge-emerald">الخطوة 2</span>
+              <span class="step-icon icon-emerald" aria-hidden="true">⚡</span>
+            </div>
+            <h3>رصد الحضور بثوانٍ داخل القاعة</h3>
+            <p>واجهة عالية التباين بوضع البطاقات أو القائمة السريعة لتسجيل (حاضر / غائب / مجاز) دون الحاجة للإنترنت.</p>
+            <div class="step-line line-emerald"></div>
+          </article>
+
+          <article class="glass-card step-card step-amber reveal delay-2">
+            <div class="step-top">
+              <span class="pill-badge badge-amber">الخطوة 3</span>
+              <span class="step-icon icon-amber" aria-hidden="true">📤</span>
+            </div>
+            <h3>ملء المستند وتصديره مباشرة</h3>
+            <p>يملأ التواريخ والحالات ملوّنة داخل جدول المستند الأصلي (Word أو PDF للطباعة) مع فحص تلقائي قبل التسليم.</p>
+            <div class="step-line line-amber"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- SLIDE 4: SMART PENALTY ENGINE                                       -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <section id="penalties" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="header-accent accent-amber"></div>
+          <div>
+            <span class="pill-badge badge-amber">محرك العقوبات الذكي</span>
+            <h2 class="section-title">حساب دقيق للإنذارات والرسوب وإنذار مبكر</h2>
+            <p class="section-subtitle">التطبيق يحسب ويقترح بدقة — والأستاذ يقرر ويصدر الكتاب الرسمي</p>
+          </div>
+        </div>
+
+        <div class="showcase-split">
+          <div class="showcase-cards">
+            <article class="glass-card feature-row-card reveal">
+              <div class="card-accent-bar bar-emerald"></div>
+              <h3 class="text-emerald">حساب تلقائي حسب ساعات كل مادة</h3>
+              <p>يحتسب نسب الغياب تلقائياً (إنذار أول، إنذار ثانٍ، رسوب بدون عذر، رسوب كلي) مع إمكانية تخصيص القواعد لكل سكشن.</p>
+            </article>
+
+            <article class="glass-card feature-row-card reveal delay-1">
+              <div class="card-accent-bar bar-amber"></div>
+              <h3 class="text-amber">رادار «طلبة في خطر»</h3>
+              <p>يكشف الطلبة الذين سيتجاوزون الحد عند غياب محاضرة أو محاضرتين قادمتين لتنبيههم مبكراً.</p>
+            </article>
+
+            <article class="glass-card feature-row-card reveal delay-2">
+              <div class="card-accent-bar bar-blue"></div>
+              <h3 class="text-blue">كتب إنذار رسمية وكشوفات جاهزة</h3>
+              <p>توليد «كتاب إنذار رسمي» وكشف عقوبات كامل بصيغتي Word و PDF مع توثيق تواريخ الغياب وساعاته.</p>
+            </article>
+          </div>
+
+          <div class="showcase-phone reveal delay-1">
+            <div class="phone-glow glow-amber"></div>
+            <div class="phone-mockup glass-frame zoomable-phone" data-tilt data-lightbox-caption="محرك العقوبات الذكي — تفصيل الإنذار والرسوب">
+              <div class="phone-notch"></div>
+              <img src="assets/screen-penalties.png" alt="شاشة محرك العقوبات الذكي في تطبيق حاضر" loading="lazy" decoding="async" />
+              <span class="zoom-hint" aria-hidden="true">اضغط للتكبير</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- SLIDE 5: LIVE PREVIEW & EXPORT                                      -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <section id="preview" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="header-accent accent-emerald"></div>
+          <div>
+            <span class="pill-badge badge-emerald">المعاينة والتصدير</span>
+            <h2 class="section-title">معاينة حية لسجل الحضور وتصدير احترافي</h2>
+            <p class="section-subtitle">اطّلع على شكل سجل الحضور الحقيقي في أي وقت قبل تسليمه للقسم</p>
+          </div>
+        </div>
+
+        <div class="showcase-split reverse-mobile">
+          <div class="showcase-phone reveal">
+            <div class="phone-glow glow-emerald"></div>
+            <div class="phone-mockup glass-frame zoomable-phone" data-tilt data-lightbox-caption="معاينة حية لسجل الحضور قبل التصدير">
+              <div class="phone-notch"></div>
+              <img src="assets/screen-preview.png" alt="شاشة معاينة البلانك الحية في تطبيق حاضر" loading="lazy" decoding="async" />
+              <span class="zoom-hint" aria-hidden="true">اضغط للتكبير</span>
+            </div>
+          </div>
+
+          <div class="showcase-cards">
+            <article class="glass-card feature-row-card reveal">
+              <div class="card-accent-bar bar-amber"></div>
+              <h3 class="text-amber">معاينة فورية لسجل الحضور الحالي</h3>
+              <p>بعد 3 محاضرات أو شهر كامل، استعرض نسخة مطابقة للسجل الورقي بجميع التواريخ والغيابات مع التكبير وتصفح الصفحات.</p>
+            </article>
+
+            <article class="glass-card feature-row-card reveal delay-1">
+              <div class="card-accent-bar bar-emerald"></div>
+              <h3 class="text-emerald">تصدير مباشر على ملف القسم الأصلي</h3>
+              <p>تلوين تلقائي للحضور (ح أخضر)، الغياب (غ أحمر)، والمجاز (م أصفر) مع الحفاظ على تنسيق جدول القسم العربي.</p>
+            </article>
+
+            <article class="glass-card feature-row-card reveal delay-2">
+              <div class="card-accent-bar bar-blue"></div>
+              <h3 class="text-blue">فحص ذكي لما قبل التسليم</h3>
+              <p>يتحقق تلقائياً من وجود أعذار معلّقة أو محاضرات غير مكتملة قبل تصدير الكشف النهائي للطباعة أو المشاركة.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- SLIDE 6: PRIVACY & PRODUCTIVITY                                     -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <section id="privacy" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="header-accent accent-blue"></div>
+          <div>
+            <span class="pill-badge badge-blue">الخصوصية والتنظيم</span>
+            <h2 class="section-title">أمان كامل لبياناتك وتنظيم ذكي لجدولك</h2>
+            <p class="section-subtitle">كل شيء محفوظ محلياً على جهازك — بلا خوادم خارجية وبلا تعقيد</p>
+          </div>
+        </div>
+
+        <div class="cards-grid-2">
+          <article class="glass-card reveal">
+            <div class="card-accent-bar bar-emerald"></div>
+            <h3 class="text-emerald">يعمل 100% دون إنترنت</h3>
+            <p>لا يعتمد على الاتصال داخل القاعات؛ سرعة فورية واستقرار كامل في كل الأوقات.</p>
+          </article>
+
+          <article class="glass-card reveal delay-1">
+            <div class="card-accent-bar bar-blue"></div>
+            <h3 class="text-blue">تشفير ونسخ احتياطي (.hader)</h3>
+            <p>قاعدة بيانات مشفّرة (SQLCipher)، قفل بالبصمة/PIN، ونسخ احتياطي مشفّر بـ AES-256 قابل للاستعادة بسهولة.</p>
+          </article>
+
+          <article class="glass-card reveal delay-2">
+            <div class="card-accent-bar bar-amber"></div>
+            <h3 class="text-amber">جدول محاضرات وتذكير تلقائي</h3>
+            <p>تثبيت مواعيد المحاضرات الأسبوعية مع إشعار تذكير قبل المحاضرة بـ 20 دقيقة وودجت للشاشة الرئيسية.</p>
+          </article>
+
+          <article class="glass-card reveal delay-3">
+            <div class="card-accent-bar bar-emerald"></div>
+            <h3 class="text-emerald">أعذار رسمية، ملاحظات، وإحصائيات</h3>
+            <p>إدارة إجازات الطلبة وأثرها الفوري على العقوبات، مع رسوم بيانية وإحصائيات واضحة لكل سكشن.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- FAQ SECTION (4 KEY QUESTIONS)                                       -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <section id="faq" class="section faq-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="header-accent accent-emerald"></div>
+          <div>
+            <span class="pill-badge badge-emerald">الأسئلة الشائعة</span>
+            <h2 class="section-title">إجابات سريعة لأهم استفسارات الأستاذ</h2>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item glass-panel reveal">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>هل يحتاج «حاضر» إلى اتصال بالإنترنت داخل القاعة؟</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>لا أبداً. التطبيق يعمل بنسبة 100% دون إنترنت من الاستيراد ورصد الحضور وحتى حساب العقوبات وتوليد ملفات Word و PDF والطباعة.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-panel reveal delay-1">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>هل يعمل التطبيق مع أي نموذج Word (بلانك) من القسم؟</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>نعم، يقرأ التطبيق جداول ملفات (.docx) تلقائياً ويحفظها كقالب جاهز للملء، كما يتيح اختيار الجدول والأعمدة يدوياً ويعالج الجداول العربية المعكوسة تلقائياً.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-panel reveal delay-2">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>ماذا لو غيّرت هاتفي أو أردت الاحتفاظ بنسخة آمنة من بياناتي؟</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>يمكنك إنشاء نسخة احتياطية مشفّرة بالكامل بامتداد (.hader) بكلمة مرور من اختيارك، وحفظها أو نقلها لأي هاتف آخر واستعادتها بضغطة زر دون فقدان أي سجل أو بلانك.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-panel reveal delay-3">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>أين تُحفظ بيانات الطلبة وسجلات الحضور؟</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>تُحفظ جميع البيانات محلياً على جهازك فقط داخل قاعدة بيانات مشفّرة (SQLCipher)، مع خيار قفل التطبيق بالبصمة أو رمز PIN — لا توجد أي خوادم خارجية أو مشاركة للبيانات.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- PLATFORMS AVAILABILITY STRIP (ANDROID / iOS / WINDOWS)              -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <section id="platforms" class="section platforms-section">
+      <div class="container">
+        <div class="platforms-wrap glass-panel reveal">
+          <span class="pill-badge badge-emerald">المنصات المدعومة</span>
+          <h2 class="platforms-title">حاضر وين ما تحتاجه هو حاضر</h2>
+
+          <div class="platforms-row">
+            <!-- Android (Available) -->
+            <button type="button" class="platform-tile tile-available" aria-label="Android — متوفر الآن">
+              <span class="platform-tooltip tooltip-available">متوفر الآن ✓</span>
+              <span class="platform-orb orb-android">
+                <span class="orb-sheen"></span>
+                <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="gAndroid" x1="4" y1="6" x2="28" y2="26" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#6EE7B7" />
+                      <stop offset="1" stop-color="#059669" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M10.2 11.4L8.2 8.1M21.8 11.4L23.8 8.1" stroke="url(#gAndroid)" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M6 22.5C6 16.7 10.5 12 16 12C21.5 12 26 16.7 26 22.5V23.5C26 24.3 25.3 25 24.5 25H7.5C6.7 25 6 24.3 6 23.5V22.5Z" fill="url(#gAndroid)" fill-opacity="0.24" stroke="url(#gAndroid)" stroke-width="1.9"/>
+                  <circle cx="12" cy="19.2" r="1.45" fill="#6EE7B7"/>
+                  <circle cx="20" cy="19.2" r="1.45" fill="#6EE7B7"/>
+                </svg>
+              </span>
+              <span class="platform-meta">
+                <span class="platform-name">Android</span>
+                <span class="status-dot dot-live"></span>
+              </span>
+            </button>
+
+            <!-- iPhone / iOS (Coming Soon) -->
+            <button type="button" class="platform-tile tile-soon tile-ios" aria-label="iPhone — قريباً">
+              <span class="platform-tooltip tooltip-soon">قريباً</span>
+              <span class="platform-orb orb-ios">
+                <span class="orb-sheen"></span>
+                <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="gIos" x1="8" y1="4" x2="25" y2="28" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#FFFFFF" />
+                      <stop offset="1" stop-color="#94A3B8" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M19.8 6.4C20.5 5.5 21 4.3 20.85 3C19.7 3.05 18.35 3.75 17.55 4.7C16.85 5.5 16.25 6.75 16.4 8C17.65 8.1 19 7.35 19.8 6.4Z" fill="url(#gIos)" fill-opacity="0.85"/>
+                  <path d="M23.6 25.1C22.6 26.6 21.5 28 19.9 28C18.3 28 17.8 27.05 16 27.05C14.2 27.05 13.6 28 12.1 28C10.5 28 9.35 26.45 8.35 25C6.3 22 4.75 16.55 6.85 12.9C7.9 11.1 9.75 9.95 11.75 9.9C13.25 9.88 14.7 10.95 15.65 10.95C16.6 10.95 18.35 9.68 20.2 9.86C21 9.9 23.15 10.18 24.55 12.22C24.44 12.29 21.95 13.73 21.98 16.75C22.02 20.35 25.12 21.55 25.15 21.57C25.12 21.65 24.65 23.35 23.6 25.1Z" fill="url(#gIos)" fill-opacity="0.20" stroke="url(#gIos)" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="platform-meta">
+                <span class="platform-name">iPhone</span>
+                <span class="status-dot dot-soon"></span>
+              </span>
+            </button>
+
+            <!-- Windows (Coming Soon) -->
+            <button type="button" class="platform-tile tile-soon tile-win" aria-label="Windows — قريباً">
+              <span class="platform-tooltip tooltip-soon">قريباً</span>
+              <span class="platform-orb orb-win">
+                <span class="orb-sheen"></span>
+                <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="gWin" x1="5" y1="5" x2="27" y2="27" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#BAE6FD" />
+                      <stop offset="1" stop-color="#60A5FA" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="6" y="6.5" width="8.5" height="8.5" rx="2.2" fill="url(#gWin)" fill-opacity="0.26" stroke="url(#gWin)" stroke-width="1.8"/>
+                  <rect x="17.5" y="6.5" width="8.5" height="8.5" rx="2.2" fill="url(#gWin)" fill-opacity="0.18" stroke="url(#gWin)" stroke-width="1.8"/>
+                  <rect x="6" y="17.5" width="8.5" height="8.5" rx="2.2" fill="url(#gWin)" fill-opacity="0.18" stroke="url(#gWin)" stroke-width="1.8"/>
+                  <rect x="17.5" y="17.5" width="8.5" height="8.5" rx="2.2" fill="url(#gWin)" fill-opacity="0.32" stroke="url(#gWin)" stroke-width="1.8"/>
+                </svg>
+              </span>
+              <span class="platform-meta">
+                <span class="platform-name">Windows</span>
+                <span class="status-dot dot-soon"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- SLIDE 7: CLOSING & THANK YOU                                        -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <section id="closing" class="section closing-section">
+      <div class="container">
+        <div class="closing-card glass-panel reveal">
+          <h2 class="closing-signature">أنا حسن وهذا كان حاضر</h2>
+          <p class="closing-sub">Hader (حاضر) • منظومة الأستاذ الجامعي الذكية</p>
+          <div class="closing-footer-note">جميع الحقوق محفوظة © 2026 — Hader</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fullscreen Glass Lightbox for Phone Screenshots -->
+  <div class="lightbox-backdrop" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="lightbox-content glass-panel">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="إغلاق">✕</button>
+      <img src="" alt="" id="lightboxImg" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
