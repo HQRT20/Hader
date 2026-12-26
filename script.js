@@ -33,9 +33,12 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("scroll", updateScrollUI, { passive: true });
   updateScrollUI();
 
-  // 2. Downward Morphing Lines -> Reveal Share Site Dropdown
+  // 2. Downward Morphing Lines -> Reveal Latest News & Share Site Dropdown
   const shareWrap = document.getElementById("shareMorphWrap");
   const morphBtn = document.getElementById("morphLinesBtn");
+  const openNewsBtn = document.getElementById("openNewsBtn");
+  const newsModal = document.getElementById("newsModal");
+  const newsCloseBtn = document.getElementById("newsCloseBtn");
   const shareSiteBtn = document.getElementById("shareSiteBtn");
   const shareSiteLabel = document.getElementById("shareSiteLabel");
   let shareResetTimer = null;
@@ -44,6 +47,38 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!shareWrap || !morphBtn) return;
     shareWrap.classList.remove("expanded");
     morphBtn.setAttribute("aria-expanded", "false");
+  }
+
+  function openNewsModal() {
+    if (!newsModal) return;
+    closeShareDrawer();
+    newsModal.classList.add("open");
+    newsModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeNewsModal() {
+    if (!newsModal) return;
+    newsModal.classList.remove("open");
+    newsModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  if (openNewsBtn) {
+    openNewsBtn.addEventListener("click", openNewsModal);
+  }
+  if (newsCloseBtn) {
+    newsCloseBtn.addEventListener("click", closeNewsModal);
+  }
+  if (newsModal) {
+    newsModal.addEventListener("click", (e) => {
+      if (e.target === newsModal) closeNewsModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && newsModal.classList.contains("open")) {
+        closeNewsModal();
+      }
+    });
   }
 
   if (shareWrap && morphBtn) {
