@@ -72,6 +72,16 @@
             <span class="mline mline-3"></span>
           </button>
           <div class="share-dropdown-panel" id="shareDropdownPanel">
+            <button type="button" class="drawer-news-pill" id="openNewsBtn" aria-label="آخر الأخبار والتحديثات">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
+                <path d="M18 14h-8"/>
+                <path d="M15 18h-5"/>
+                <path d="M10 6h8v4h-8V6Z"/>
+              </svg>
+              <span>آخر الأخبار</span>
+              <span class="news-ver-tag">Beta 1.1.0</span>
+            </button>
             <button type="button" class="share-action-pill" id="shareSiteBtn" aria-label="مشاركة الموقع">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="18" cy="5" r="3"/>
@@ -542,6 +552,67 @@
       </div>
     </section>
   </main>
+
+  <!-- Latest News & Changelog Glass Modal (Beta 1.1.0) -->
+  <div class="news-backdrop" id="newsModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle">
+    <div class="news-modal glass-panel">
+      <div class="news-modal-header">
+        <div>
+          <span class="pill-badge badge-emerald">إصدار تجريبي مؤسسي • Beta 1.1.0</span>
+          <h2 id="newsModalTitle" class="news-modal-title">آخر أخبار وتحديثات حاضر</h2>
+          <p class="news-modal-sub">أبرز التطويرات الجديدة المنجزة استعداداً للاعتماد الرسمي في الكلية</p>
+        </div>
+        <button type="button" class="lightbox-close news-close-btn" id="newsCloseBtn" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="news-modal-body">
+        <article class="news-card">
+          <div class="news-card-head">
+            <span class="news-tag tag-emerald">الوثائق الرسمية</span>
+            <span class="news-date">Beta 1.1.0</span>
+          </div>
+          <h3>الفورمة الرسمية للكلية + كتاب الإنذار المطابق</h3>
+          <p>إضافة قسم «الفورمة المعتمدة» في الإعدادات لتثبيت شعار الكلية والنصين العربي والإنكليزي، وتوليد كتاب الإنذار الرسمي (م/ غيابات الطلاب) بالعلامة المائية والخطوط الذهبية والتواقيع المزدوجة مع زر معاينة فورية قبل الطباعة أو المشاركة.</p>
+        </article>
+
+        <article class="news-card">
+          <div class="news-card-head">
+            <span class="news-tag tag-blue">تنظيم الأقسام</span>
+            <span class="news-date">Beta 1.1.0</span>
+          </div>
+          <h3>مجلدات الأقسام وتثبيت اسم رئيس القسم</h3>
+          <p>تنظيم القوائم داخل مجلدات أقسام (مع إمكانية نقل القوائم بين المجلدات بضغطة زر ومزامنتها بالكامل مع شاشة العقوبات) لتثبيت اسم القسم ورئيسه مع اللقب العلمي تلقائياً في كل الكشوفات الصادرة.</p>
+        </article>
+
+        <article class="news-card">
+          <div class="news-card-head">
+            <span class="news-tag tag-emerald">الأمان والنسخ الاحتياطي</span>
+            <span class="news-date">Beta 1.1.0</span>
+          </div>
+          <h3>نسخ احتياطي مشفّر شامل (.hader) مع استعادة ذرّية</h3>
+          <p>ترقية النسخ الاحتياطي المشفر بـ AES-256-GCM ليشمل مجلدات الأقسام وشعار الكلية وملفات البلانك ووثائق الأعذار الطبية المشفّرة، مع فحص تلقائي بعد الكتابة، مشاركة فورية خارج الهاتف، وتفعيل الحماية من لقطات الشاشة عند قفل التطبيق.</p>
+        </article>
+
+        <article class="news-card">
+          <div class="news-card-head">
+            <span class="news-tag tag-amber">الاستيراد والرصد</span>
+            <span class="news-date">Beta 1.1.0</span>
+          </div>
+          <h3>استيراد ذكي من PDF و Word + أدوات رصد أسرع</h3>
+          <p>استخراج دقيق لأسماء الطلبة من ملفات Word و PDF مع تنظيف تلقائي للعناوين ووسوم الاستضافة والمؤجلين، وتغيير البلانك الذكي، وأزرار «الكل حاضر ✓»، «تراجع»، و«ترك المحاضرة فارغة (تاريخ فقط)».</p>
+        </article>
+
+        <article class="news-card">
+          <div class="news-card-head">
+            <span class="news-tag tag-blue">المواعيد والتنبيهات</span>
+            <span class="news-date">Beta 1.1.0</span>
+          </div>
+          <h3>نظام أوقات ص / م + عدّاد نصف ساعة + كاشف التعارض</h3>
+          <p>اعتماد عرض الأوقات بنظام (ص / م)، مُختار تاريخ مرئي ذكي، أزرار زيادة ونقصان بنصف ساعة لوقت وطول المحاضرة، تنبيه قبل 20 دقيقة لكل المحاضرات، وكاشف تعارض الأوقات الفوري.</p>
+        </article>
+      </div>
+    </div>
+  </div>
 
   <!-- Fullscreen Glass Lightbox for Phone Screenshots -->
   <div class="lightbox-backdrop" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
