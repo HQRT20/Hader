@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>حاضر — Hader | منظومة الأستاذ الجامعي الذكية</title>
-  <meta name="description" content="حاضر (Hader) — منظومة ذكية لإدارة حضور الطلبة ومتابعة الإنذارات والرسوب وإصدار سجلات القسم المنظمة بضغطة زر. يعمل 100% دون إنترنت." />
-  <meta property="og:title" content="حاضر — Hader | منظومة الأستاذ الجامعي الذكية" />
-  <meta property="og:description" content="منظومة ذكية لإدارة حضور الطلبة، حساب الإنذارات والرسوب تلقائياً، وتصدير سجلات القسم الرسمية بضغطة زر — أوفلاين 100%." />
+  <title>حاضر — Hader | العرض التقديمي لتطبيق الأستاذ الجامعي</title>
+  <meta name="description" content="تطبيق حاضر (Hader) للأستاذ الجامعي — ترتيب قوائم الطلبة، تسجيل الحضور بدون إنترنت، متابعة الإنذارات والإجازات، وتصدير كشوفات القسم بضغطة زر." />
+  <meta property="og:title" content="حاضر — Hader | تطبيق الأستاذ الجامعي" />
+  <meta property="og:description" content="ترتيب قوائم الطلبة، تسجيل الحضور بدون إنترنت، متابعة الإنذارات والرسوب، وتصدير كشوفات القسم الجاهزة للطباعة." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#040507" />
   <meta name="referrer" content="no-referrer" />
@@ -54,25 +54,25 @@
 
       <ul class="nav-links" id="navLinks">
         <li><a href="#problem">المشكلة</a></li>
-        <li><a href="#solution">الحل</a></li>
+        <li><a href="#sections-tour">القوائم</a></li>
+        <li><a href="#attendance-tour">الحضور</a></li>
         <li><a href="#penalties">العقوبات</a></li>
-        <li><a href="#preview">المعاينة والتصدير</a></li>
-        <li><a href="#privacy">الخصوصية</a></li>
-        <li><a href="#faq">الأسئلة الشائعة</a></li>
+        <li><a href="#preview">المعاينة</a></li>
+        <li><a href="#privacy">الإعدادات والأمان</a></li>
       </ul>
 
       <div class="nav-actions">
-        <a href="#solution" class="btn-glass-emerald btn-sm">كيف يعمل</a>
+        <a href="#sections-tour" class="btn-glass-emerald btn-sm">ابدأ الجولة</a>
 
-        <!-- Downward Expanding Morphing Lines -> Share Site Drawer -->
+        <!-- Downward Expanding Morphing Lines -> Latest News & Share -->
         <div class="share-morph-wrap" id="shareMorphWrap">
-          <button type="button" class="morph-lines-btn" id="morphLinesBtn" aria-label="خيارات المشاركة" aria-expanded="false">
+          <button type="button" class="morph-lines-btn" id="morphLinesBtn" aria-label="خيارات القائمة" aria-expanded="false">
             <span class="mline mline-1"></span>
             <span class="mline mline-2"></span>
             <span class="mline mline-3"></span>
           </button>
           <div class="share-dropdown-panel" id="shareDropdownPanel">
-            <button type="button" class="drawer-news-pill" id="openNewsBtn" aria-label="آخر الأخبار والتحديثات">
+            <button type="button" class="drawer-news-pill" id="openNewsBtn" aria-label="آخر الأخبار">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
                 <path d="M18 14h-8"/>
@@ -107,7 +107,7 @@
         <div class="hero-content reveal">
           <div class="pill-badge badge-emerald">
             <span class="pulse-dot"></span>
-            تطبيق الأستاذ الجامعي • أوفلاين 100%
+            تطبيق الأستاذ الجامعي • يعمل بدون إنترنت
           </div>
 
           <h1 class="hero-title">
@@ -115,29 +115,29 @@
           </h1>
 
           <p class="hero-subtitle">
-            منظومة ذكية لإدارة حضور الطلبة ومتابعة الإنذارات والرسوب، وإصدار سجلات القسم المنظمة بضغطة زر.
+            تطبيق عملي للأستاذ الجامعي؛ يرتّب قوائم الطلبة، يسجّل الحضور والغياب داخل القاعة بدون إنترنت، يحسب الإنذارات والرسوب، ويطلّع كشوفات القسم جاهزة للطباعة والتسليم.
           </p>
 
           <div class="hero-pills">
-            <span class="feature-chip chip-emerald">استيراد وتصدير Word</span>
-            <span class="feature-chip chip-amber">حساب العقوبات تلقائياً</span>
-            <span class="feature-chip chip-blue">تشفير محلي كامل</span>
+            <span class="feature-chip chip-emerald">يقرأ Word و PDF</span>
+            <span class="feature-chip chip-amber">يحسب العقوبات والإجازات</span>
+            <span class="feature-chip chip-blue">حفظ وتشفير داخل الهاتف</span>
           </div>
 
           <div class="hero-cta">
-            <a href="#solution" class="btn-solid-emerald">استكشف كيف يعمل</a>
-            <a href="#preview" class="btn-glass-outline">معاينة التطبيق</a>
+            <a href="#sections-tour" class="btn-solid-emerald">جولة داخل التطبيق</a>
+            <a href="#preview" class="btn-glass-outline">شوف شكل الكشف</a>
           </div>
 
           <div class="hero-stats glass-panel-subtle">
             <div class="stat-item">
               <strong class="stat-num" data-target="100" data-suffix="%">0%</strong>
-              <span>يعمل دون إنترنت</span>
+              <span>بدون إنترنت</span>
             </div>
             <div class="stat-divider"></div>
             <div class="stat-item">
               <strong class="stat-num" data-target="3" data-suffix=" خطوات">0</strong>
-              <span>من الاستيراد للتصدير</span>
+              <span>من القائمة للتسليم</span>
             </div>
             <div class="stat-divider"></div>
             <div class="stat-item">
@@ -150,18 +150,19 @@
         <div class="hero-visual reveal delay-1">
           <div class="phone-stage" id="heroPhoneStage">
             <div class="phone-glow"></div>
-            <div class="phone-mockup glass-frame zoomable-phone" data-tilt data-lightbox-caption="واجهة تطبيق حاضر الرئيسية">
+            <div class="phone-mockup glass-frame zoomable-phone" data-tilt data-lightbox-caption="شاشة القوائم الرئيسية في تطبيق حاضر">
               <div class="phone-notch"></div>
-              <img src="assets/screen-home.png" alt="واجهة تطبيق حاضر الرئيسية" id="heroPhoneImg" />
+              <img src="assets/screen-sections.png" alt="شاشة القوائم في تطبيق حاضر" id="heroPhoneImg" />
               <span class="zoom-hint" aria-hidden="true">اضغط للتكبير</span>
             </div>
 
             <!-- Interactive Screen Switcher Pills -->
             <div class="screen-switcher glass-panel">
-              <button class="switch-btn active" data-img="assets/screen-home.png" data-caption="الشاشة الرئيسية">السكشنات</button>
-              <button class="switch-btn" data-img="assets/screen-detail.png" data-caption="إدارة الطلبة والبلانك">إدارة السكشن</button>
-              <button class="switch-btn" data-img="assets/screen-penalties.png" data-caption="محرك العقوبات الذكي">العقوبات</button>
-              <button class="switch-btn" data-img="assets/screen-preview.png" data-caption="معاينة البلانك الحية">المعاينة</button>
+              <button class="switch-btn active" data-img="assets/screen-sections.png" data-caption="شاشة القوائم ومجلدات الأقسام">القوائم</button>
+              <button class="switch-btn" data-img="assets/screen-attendance.png" data-caption="تسجيل الحضور بوضع البطاقات">الحضور</button>
+              <button class="switch-btn" data-img="assets/screen-penalties.png" data-caption="متابعة العقوبات والإنذارات">العقوبات</button>
+              <button class="switch-btn" data-img="assets/screen-preview.png" data-caption="معاينة الكشف قبل التصدير">المعاينة</button>
+              <button class="switch-btn" data-img="assets/screen-settings.png" data-caption="الفورمة الرسمية والنسخ الاحتياطي">الإعدادات</button>
             </div>
           </div>
         </div>
@@ -176,9 +177,9 @@
         <div class="section-header reveal">
           <div class="header-accent accent-crimson"></div>
           <div>
-            <span class="pill-badge badge-crimson">المشكلة الواقعية</span>
-            <h2 class="section-title">لماذا يحتاج الأستاذ الجامعي إلى «حاضر»؟</h2>
-            <p class="section-subtitle">التحديات اليومية التي تستهلك وقت الأستاذ وتُربك دقة السجلات في القاعات الدراسية</p>
+            <span class="pill-badge badge-crimson">المشكلة اليومية</span>
+            <h2 class="section-title">شنو التعب الي يحله تطبيق «حاضر»؟</h2>
+            <p class="section-subtitle">أربع شغلات يومية تاخذ وقت الأستاذ وتصير بيها أخطاء بالورق</p>
           </div>
         </div>
 
@@ -186,170 +187,338 @@
           <article class="glass-card card-crimson reveal">
             <div class="card-accent-bar bar-crimson"></div>
             <div class="card-num num-crimson">01</div>
-            <h3>فوضى الورق وإعادة النقل اليدوي</h3>
-            <p>تسجيل الحضور على أوراق متفرقة ثم تفريغ أسماء الغائبين يدوياً داخل ملف Word يستنزف ساعات أسبوعياً ويزيد احتمال الخطأ.</p>
+            <h3>الورق وإعادة النقل على Word</h3>
+            <p>تسجيل الحضور بالورق وبعدين نقله يدوياً داخل جدول Word ياخذ وقت طويل نهاية كل شهر وممكن يضيع اسم أو تاريخ بالغلط.</p>
           </article>
 
           <article class="glass-card card-crimson reveal delay-1">
             <div class="card-accent-bar bar-crimson"></div>
             <div class="card-num num-crimson">02</div>
-            <h3>تعقيد حساب نسب الإنذار والرسوب</h3>
-            <p>تداخل الغياب بعذر وبدون عذر، واختلاف ساعات المواد والكورسات يجعل الحساب الدقيق للنسب (5%، 7%، 10%، 15%) مرهقاً جداً.</p>
+            <h3>حساب نسب الإنذار والرسوب</h3>
+            <p>كل مادة الها ساعات كورس مختلفة، وحساب الـ 5% و7% و10% و15% مع التمييز بين الغياب بعذر وبدون عذر متعب جداً يدوياً.</p>
           </article>
 
           <article class="glass-card card-crimson reveal delay-2">
             <div class="card-accent-bar bar-crimson"></div>
             <div class="card-num num-crimson">03</div>
-            <h3>صعوبة الإنذار المبكر للطلبة</h3>
-            <p>متابعة نسب الغياب يدوياً لأعداد كبيرة من الطلبة تجعل تنبيه المقتربين من حد الرسوب في الوقت المناسب أمراً صعباً.</p>
+            <h3>نسيان تنبيه الطلبة قبل الرسوب</h3>
+            <p>مع كثرة أعداد الطلبة، صعب تنتبه لكل طالب بقى له محاضرة وحدة أو ثنين ويدخل بالرسوب حتى تنبهه قبل فوات الأوان.</p>
           </article>
 
           <article class="glass-card card-crimson reveal delay-3">
             <div class="card-accent-bar bar-crimson"></div>
             <div class="card-num num-crimson">04</div>
-            <h3>ضغط التسليم الشهري والكتب الرسمية</h3>
-            <p>تجهيز كشوفات الحضور الشهرية وكتب الإنذار الرسمية للطلبة وإعادة تنسيق الجداول العربية يأخذ جهداً إدارياً متكرراً.</p>
+            <h3>تجهيز الكشوفات وكتب الإنذار</h3>
+            <p>ترتيب كشف الغيابات الشهري وكتابة كتاب الإنذار الرسمي بالترويسة والتواقيع ياخذ جهد إضافي خارج وقت المحاضرة.</p>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════════ -->
-    <!-- SLIDE 3: THE SMART SOLUTION (3 STEPS)                               -->
+    <!-- SLIDE 3: SECTIONS SCREEN TOUR WITH ARROWS                           -->
     <!-- ═══════════════════════════════════════════════════════════════════ -->
-    <section id="solution" class="section">
+    <section id="sections-tour" class="section">
       <div class="container">
         <div class="section-header reveal">
           <div class="header-accent accent-emerald"></div>
           <div>
-            <span class="pill-badge badge-emerald">الحل الذكي</span>
-            <h2 class="section-title">كيف يحل «حاضر» المشكلة في 3 خطوات بسيطة؟</h2>
-            <p class="section-subtitle">سير عمل سلس صُمم خصيصاً ليتوافق مع آلية الكليات والجامعات العراقية</p>
+            <span class="pill-badge badge-emerald">الشاشة الأولى • القوائم</span>
+            <h2 class="section-title">كل موادك وأقسامك بمكان واحد مرتّب</h2>
+            <p class="section-subtitle">استورد أسماء الطلبة من Word أو PDF، ورتّب القوائم حسب القسم</p>
           </div>
         </div>
 
-        <div class="steps-grid-3">
-          <article class="glass-card step-card step-blue reveal">
-            <div class="step-top">
-              <span class="pill-badge badge-blue">الخطوة 1</span>
-              <span class="step-icon icon-blue" aria-hidden="true">📄</span>
-            </div>
-            <h3>استيراد ملف القسم (.docx)</h3>
-            <p>يستورد التطبيق ملف Word الرسمي للقسم مباشرة، يقرأ أسماء الطلبة وتسلسلاتهم تلقائياً، ويحفظ الملف كقالب جاهز للملء.</p>
-            <div class="step-line line-blue"></div>
-          </article>
+        <div class="annotated-stage reveal">
+          <!-- Right Callouts -->
+          <div class="callout-col">
+            <article class="callout-box accent-emerald">
+              <div class="callout-head">
+                <span class="callout-num num-bg-emerald">1</span>
+                <h3>مجلدات الأقسام</h3>
+              </div>
+              <p>إذا الأستاذ يدرّس بأكثر من قسم، يفتح مجلد لكل قسم ويثبّت بي اسم القسم ورئيس القسم حتى ينزلون تلقائياً بكل كشف وكتاب.</p>
+              <span class="callout-arrow-tag">← مؤشّر على شريط المجلدات</span>
+            </article>
 
-          <article class="glass-card step-card step-emerald reveal delay-1">
-            <div class="step-top">
-              <span class="pill-badge badge-emerald">الخطوة 2</span>
-              <span class="step-icon icon-emerald" aria-hidden="true">⚡</span>
-            </div>
-            <h3>رصد الحضور بثوانٍ داخل القاعة</h3>
-            <p>واجهة عالية التباين بوضع البطاقات أو القائمة السريعة لتسجيل (حاضر / غائب / مجاز) دون الحاجة للإنترنت.</p>
-            <div class="step-line line-emerald"></div>
-          </article>
+            <article class="callout-box accent-amber">
+              <div class="callout-head">
+                <span class="callout-num num-bg-amber">2</span>
+                <h3>زر «مستوفية للتسليم»</h3>
+              </div>
+              <p>أول ما تكمل عدد محاضرات الشهر المحدد (مثلاً 5 من 5)، يتحول الزر تلقائياً حتى تراجع محاضراتك وتصدّر القائمة للتسليم.</p>
+              <span class="callout-arrow-tag">← مؤشّر على الزر الذهبي بالبطاقة</span>
+            </article>
+          </div>
 
-          <article class="glass-card step-card step-amber reveal delay-2">
-            <div class="step-top">
-              <span class="pill-badge badge-amber">الخطوة 3</span>
-              <span class="step-icon icon-amber" aria-hidden="true">📤</span>
+          <!-- Center Annotated Phone -->
+          <div class="annotated-phone-center">
+            <div class="phone-glow glow-emerald"></div>
+            <div class="phone-mockup glass-frame zoomable-phone" data-tilt data-lightbox-caption="شاشة القوائم — مجلدات الأقسام ومستوفية للتسليم وتعديل الحضور">
+              <div class="phone-notch"></div>
+              <img src="assets/screen-sections.png" alt="شاشة القوائم في تطبيق حاضر" loading="lazy" decoding="async" />
+              <div class="phone-pins-layer" aria-hidden="true">
+                <span class="phone-pin pin-emerald" style="top: 21.5%; left: 72%;">1 ←</span>
+                <span class="phone-pin pin-amber" style="top: 48%; left: 74%;">2 ←</span>
+                <span class="phone-pin pin-blue" style="top: 54%; left: 37%;">→ 3</span>
+                <span class="phone-pin pin-emerald" style="top: 54%; left: 86%;">4 ←</span>
+              </div>
+              <span class="zoom-hint" aria-hidden="true">اضغط للتكبير</span>
             </div>
-            <h3>ملء المستند وتصديره مباشرة</h3>
-            <p>يملأ التواريخ والحالات ملوّنة داخل جدول المستند الأصلي (Word أو PDF للطباعة) مع فحص تلقائي قبل التسليم.</p>
-            <div class="step-line line-amber"></div>
-          </article>
+          </div>
+
+          <!-- Left Callouts -->
+          <div class="callout-col">
+            <article class="callout-box accent-blue">
+              <div class="callout-head">
+                <span class="callout-num num-bg-blue">3</span>
+                <h3>تعديل الحضور بأمان</h3>
+              </div>
+              <p>تقدر تدخل على أي محاضرة سابقة وتعدّل حضور أي طالب مباشرة من هنا، بدون أي زر حذف حتى ما ينمسح شي بالغلط.</p>
+              <span class="callout-arrow-tag">مؤشّر على زر «تعديل الحضور» →</span>
+            </article>
+
+            <article class="callout-box accent-emerald">
+              <div class="callout-head">
+                <span class="callout-num num-bg-emerald">4</span>
+                <h3>معاينة وتصدير سريع</h3>
+              </div>
+              <p>تشوف شكل القائمة الحالي قبل التسليم بضغطة وحدة، أو تصدّرها مباشرة على نفس جدول القسم الأصلي.</p>
+              <span class="callout-arrow-tag">مؤشّر على «معاينة» و«تصدير» →</span>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════════ -->
-    <!-- SLIDE 4: SMART PENALTY ENGINE                                       -->
+    <!-- SLIDE 4: ATTENDANCE & REVIEW TOUR WITH ARROWS                       -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <section id="attendance-tour" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="header-accent accent-blue"></div>
+          <div>
+            <span class="pill-badge badge-blue">الشاشة الثانية • تسجيل الحضور</span>
+            <h2 class="section-title">تسجيل الحضور داخل القاعة بثواني</h2>
+            <p class="section-subtitle">أزرار كبيرة ومريحة، سحب خفيف بإصبعك، وتراجع فوري عن أي غلطة</p>
+          </div>
+        </div>
+
+        <div class="annotated-stage reveal">
+          <!-- Right Callouts -->
+          <div class="callout-col">
+            <article class="callout-box accent-emerald">
+              <div class="callout-head">
+                <span class="callout-num num-bg-emerald">1</span>
+                <h3>ثلاث طرق للعرض</h3>
+              </div>
+              <p>تبدّل بأي لحظة بين وضع <strong>البطاقات</strong> (طالب بطالب)، أو <strong>القائمة</strong> الكاملة، أو <strong>الملخص</strong> النهائي للمحاضرة.</p>
+              <span class="callout-arrow-tag">← مؤشّر على شريط الأوضاع بالأعلى</span>
+            </article>
+
+            <article class="callout-box accent-amber">
+              <div class="callout-head">
+                <span class="callout-num num-bg-amber">2</span>
+                <h3>تنبيه المتبقي قبل الرسوب</h3>
+              </div>
+              <p>تحت اسم كل طالب يظهر مباشرة شكد باقيله ساعات ومحاضرات قبل ما يدخل بالرسوب، ومعاها نقاط المشاركة.</p>
+              <span class="callout-arrow-tag">← مؤشّر على بطاقة الطالب</span>
+            </article>
+          </div>
+
+          <!-- Center Annotated Phone + Switcher -->
+          <div class="annotated-phone-center">
+            <div class="phone-glow glow-blue"></div>
+            <div class="phone-mockup glass-frame zoomable-phone" data-tilt data-lightbox-caption="تسجيل الحضور بوضع البطاقات السريعة">
+              <div class="phone-notch"></div>
+              <img src="assets/screen-attendance.png" alt="شاشة تسجيل الحضور بوضع البطاقات" id="attendanceTourImg" loading="lazy" decoding="async" />
+              <div class="phone-pins-layer" id="attendanceTourPins" aria-hidden="true">
+                <span class="phone-pin pin-emerald" style="top: 13%; left: 78%;">1 ←</span>
+                <span class="phone-pin pin-amber" style="top: 57%; left: 50%;">2</span>
+                <span class="phone-pin pin-blue" style="top: 86%; left: 75%;">3 ←</span>
+                <span class="phone-pin pin-emerald" style="top: 93%; left: 50%;">4</span>
+              </div>
+              <span class="zoom-hint" aria-hidden="true">اضغط للتكبير</span>
+            </div>
+
+            <div class="slide-screen-switcher glass-panel" data-target-img="attendanceTourImg" data-target-pins="attendanceTourPins">
+              <button type="button" class="slide-switch-btn active" data-img="assets/screen-attendance.png" data-caption="وضع البطاقات السريعة لتسجيل الحضور" data-hide-pins="false">وضع البطاقات</button>
+              <button type="button" class="slide-switch-btn" data-img="assets/screen-review.png" data-caption="نافذة مراجعة وتعديل المحاضرات المكتملة" data-hide-pins="true">مراجعة المحاضرات</button>
+            </div>
+          </div>
+
+          <!-- Left Callouts -->
+          <div class="callout-col">
+            <article class="callout-box accent-blue">
+              <div class="callout-head">
+                <span class="callout-num num-bg-blue">3</span>
+                <h3>تراجع، تخطي، ومشاركة</h3>
+              </div>
+              <p>تقدر تتراجع عن آخر نقرة بضغطة وحدة، تضيف نقطة مشاركة للطالب، أو تحط «الباقي حاضر» أو «ترك المحاضرة فارغة».</p>
+              <span class="callout-arrow-tag">مؤشّر على شريط الأدوات السريعة →</span>
+            </article>
+
+            <article class="callout-box accent-emerald">
+              <div class="callout-head">
+                <span class="callout-num num-bg-emerald">4</span>
+                <h3>حاضر / غائب / مجاز</h3>
+              </div>
+              <p>أزرار واضحة بألوان مريحة للعين، وتقدر تستخدم السحب الخفيف (يمين حاضر، يسار غائب، للأعلى مجاز).</p>
+              <span class="callout-arrow-tag">مؤشّر على أزرار الحالة بالأسفل →</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- SLIDE 5: PENALTIES, EXCUSES & STATS WITH ARROWS                     -->
     <!-- ═══════════════════════════════════════════════════════════════════ -->
     <section id="penalties" class="section">
       <div class="container">
         <div class="section-header reveal">
           <div class="header-accent accent-amber"></div>
           <div>
-            <span class="pill-badge badge-amber">محرك العقوبات الذكي</span>
-            <h2 class="section-title">حساب دقيق للإنذارات والرسوب وإنذار مبكر</h2>
-            <p class="section-subtitle">التطبيق يحسب ويقترح بدقة — والأستاذ يقرر ويصدر الكتاب الرسمي</p>
+            <span class="pill-badge badge-amber">الشاشة الثالثة • العقوبات والإجازات</span>
+            <h2 class="section-title">التطبيق يحسب بدقة — والأستاذ يقرر</h2>
+            <p class="section-subtitle">إنذارات، رسوب، إجازات رسمية، وإحصائيات واضحة لكل قسم ومادة</p>
           </div>
         </div>
 
-        <div class="showcase-split">
-          <div class="showcase-cards">
-            <article class="glass-card feature-row-card reveal">
-              <div class="card-accent-bar bar-emerald"></div>
-              <h3 class="text-emerald">حساب تلقائي حسب ساعات كل مادة</h3>
-              <p>يحتسب نسب الغياب تلقائياً (إنذار أول، إنذار ثانٍ، رسوب بدون عذر، رسوب كلي) مع إمكانية تخصيص القواعد لكل سكشن.</p>
+        <div class="annotated-stage reveal">
+          <!-- Right Callouts -->
+          <div class="callout-col">
+            <article class="callout-box accent-blue">
+              <div class="callout-head">
+                <span class="callout-num num-bg-blue">1</span>
+                <h3>الإحصائيات والرسوم البيانية</h3>
+              </div>
+              <p>زر الإحصائيات يعطيك صورة سريعة لنسبة حضور كل محاضرة، أكثر الأيام غياباً، ومقارنة بين القوائم.</p>
+              <span class="callout-arrow-tag">← مؤشّر على زر «الإحصائيات»</span>
             </article>
 
-            <article class="glass-card feature-row-card reveal delay-1">
-              <div class="card-accent-bar bar-amber"></div>
-              <h3 class="text-amber">رادار «طلبة في خطر»</h3>
-              <p>يكشف الطلبة الذين سيتجاوزون الحد عند غياب محاضرة أو محاضرتين قادمتين لتنبيههم مبكراً.</p>
-            </article>
-
-            <article class="glass-card feature-row-card reveal delay-2">
-              <div class="card-accent-bar bar-blue"></div>
-              <h3 class="text-blue">كتب إنذار رسمية وكشوفات جاهزة</h3>
-              <p>توليد «كتاب إنذار رسمي» وكشف عقوبات كامل بصيغتي Word و PDF مع توثيق تواريخ الغياب وساعاته.</p>
+            <article class="callout-box accent-emerald">
+              <div class="callout-head">
+                <span class="callout-num num-bg-emerald">2</span>
+                <h3>فرز حسب القسم والمادة</h3>
+              </div>
+              <p>نفس مجلدات الأقسام موجودة هنا حتى تطلع مستحقي الإنذار أو الرسوب لكل قسم أو مادة وحدها.</p>
+              <span class="callout-arrow-tag">← مؤشّر على أزرار الأقسام والقوائم</span>
             </article>
           </div>
 
-          <div class="showcase-phone reveal delay-1">
+          <!-- Center Annotated Phone + Switcher -->
+          <div class="annotated-phone-center">
             <div class="phone-glow glow-amber"></div>
-            <div class="phone-mockup glass-frame zoomable-phone" data-tilt data-lightbox-caption="محرك العقوبات الذكي — تفصيل الإنذار والرسوب">
+            <div class="phone-mockup glass-frame zoomable-phone" data-tilt data-lightbox-caption="شاشة العقوبات — التحديث التلقائي عند تعديل الغياب أو إضافة إجازة">
               <div class="phone-notch"></div>
-              <img src="assets/screen-penalties.png" alt="شاشة محرك العقوبات الذكي في تطبيق حاضر" loading="lazy" decoding="async" />
+              <img src="assets/screen-penalties.png" alt="شاشة العقوبات في تطبيق حاضر" id="penaltiesTourImg" loading="lazy" decoding="async" />
+              <div class="phone-pins-layer" id="penaltiesTourPins" aria-hidden="true">
+                <span class="phone-pin pin-blue" style="top: 9%; left: 29%;">→ 1</span>
+                <span class="phone-pin pin-emerald" style="top: 21%; left: 74%;">2 ←</span>
+                <span class="phone-pin pin-amber" style="top: 43%; left: 50%;">3</span>
+              </div>
               <span class="zoom-hint" aria-hidden="true">اضغط للتكبير</span>
             </div>
+
+            <div class="slide-screen-switcher glass-panel" data-target-img="penaltiesTourImg" data-target-pins="penaltiesTourPins">
+              <button type="button" class="slide-switch-btn active" data-img="assets/screen-penalties.png" data-caption="شاشة العقوبات والدليل الموثق" data-hide-pins="false">شاشة العقوبات</button>
+              <button type="button" class="slide-switch-btn" data-img="assets/screen-stats.png" data-caption="الإحصائيات والرسوم البيانية" data-hide-pins="true">الإحصائيات</button>
+            </div>
+          </div>
+
+          <!-- Left Callouts -->
+          <div class="callout-col">
+            <article class="callout-box accent-amber">
+              <div class="callout-head">
+                <span class="callout-num num-bg-amber">3</span>
+                <h3>دليل موثّق + تحديث فوري مع الإجازة</h3>
+              </div>
+              <p>كل عقوبة يطلع وياها تواريخ وساعات الغياب بالضبط. وإذا قدّم الطالب إجازة رسمية، تثبّتها كـ (مجاز) أو (حاضر) وتنلغي العقوبة تلقائياً.</p>
+              <span class="callout-arrow-tag">مؤشّر على بطاقة العقوبة والدليل →</span>
+            </article>
+
+            <article class="callout-box accent-emerald">
+              <div class="callout-head">
+                <span class="callout-num num-bg-emerald">4</span>
+                <h3>كتاب إنذار رسمي جاهز</h3>
+              </div>
+              <p>تطلع كتاب الإنذار الرسمي مطابق لنموذج الكلية بالعلامة المائية والتواقيع بصيغة Word أو PDF للطباعة مباشرة.</p>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════════ -->
-    <!-- SLIDE 5: LIVE PREVIEW & EXPORT                                      -->
+    <!-- SLIDE 6: LIVE PREVIEW & EXPORT WITH ARROWS                          -->
     <!-- ═══════════════════════════════════════════════════════════════════ -->
     <section id="preview" class="section">
       <div class="container">
         <div class="section-header reveal">
           <div class="header-accent accent-emerald"></div>
           <div>
-            <span class="pill-badge badge-emerald">المعاينة والتصدير</span>
-            <h2 class="section-title">معاينة حية لسجل الحضور وتصدير احترافي</h2>
-            <p class="section-subtitle">اطّلع على شكل سجل الحضور الحقيقي في أي وقت قبل تسليمه للقسم</p>
+            <span class="pill-badge badge-emerald">الشاشة الرابعة • المعاينة والتصدير</span>
+            <h2 class="section-title">شوف القائمة قبل ما تطبعها أو تسلمها</h2>
+            <p class="section-subtitle">الكشف يطلع مرتّب وملوّن وعلى نفس جدول القسم الأصلي</p>
           </div>
         </div>
 
-        <div class="showcase-split reverse-mobile">
-          <div class="showcase-phone reveal">
+        <div class="annotated-stage reveal">
+          <!-- Right Callouts -->
+          <div class="callout-col">
+            <article class="callout-box accent-blue">
+              <div class="callout-head">
+                <span class="callout-num num-bg-blue">1</span>
+                <h3>ترويسة الكلية الرسمية</h3>
+              </div>
+              <p>شعار الكلية والنص العربي والإنكليزي واسم القسم ينزلون بأعلى الصفحة تلقائياً بدون ما تعيد كتابتهم كل مرة.</p>
+              <span class="callout-arrow-tag">← مؤشّر على ترويسة الصفحة</span>
+            </article>
+
+            <article class="callout-box accent-emerald">
+              <div class="callout-head">
+                <span class="callout-num num-bg-emerald">2</span>
+                <h3>حالات الحضور ملوّنة وواضحة</h3>
+              </div>
+              <p><strong>ح</strong> بالأخضر للحاضر، <strong>غ</strong> بالأحمر للغائب، و<strong>م</strong> بالأصفر للمجاز، مع جمع عدد الغيابات تلقائياً.</p>
+              <span class="callout-arrow-tag">← مؤشّر على صفوف الجدول</span>
+            </article>
+          </div>
+
+          <!-- Center Annotated Phone -->
+          <div class="annotated-phone-center">
             <div class="phone-glow glow-emerald"></div>
-            <div class="phone-mockup glass-frame zoomable-phone" data-tilt data-lightbox-caption="معاينة حية لسجل الحضور قبل التصدير">
+            <div class="phone-mockup glass-frame zoomable-phone" data-tilt data-lightbox-caption="معاينة حية لكشف الحضور الرسمي مع الترويسة والألوان">
               <div class="phone-notch"></div>
-              <img src="assets/screen-preview.png" alt="شاشة معاينة البلانك الحية في تطبيق حاضر" loading="lazy" decoding="async" />
+              <img src="assets/screen-preview.png" alt="شاشة معاينة البلانك في تطبيق حاضر" loading="lazy" decoding="async" />
+              <div class="phone-pins-layer" aria-hidden="true">
+                <span class="phone-pin pin-blue" style="top: 26%; left: 50%;">1</span>
+                <span class="phone-pin pin-emerald" style="top: 39%; left: 32%;">→ 2</span>
+                <span class="phone-pin pin-amber" style="top: 94%; left: 50%;">3</span>
+              </div>
               <span class="zoom-hint" aria-hidden="true">اضغط للتكبير</span>
             </div>
           </div>
 
-          <div class="showcase-cards">
-            <article class="glass-card feature-row-card reveal">
-              <div class="card-accent-bar bar-amber"></div>
-              <h3 class="text-amber">معاينة فورية لسجل الحضور الحالي</h3>
-              <p>بعد 3 محاضرات أو شهر كامل، استعرض نسخة مطابقة للسجل الورقي بجميع التواريخ والغيابات مع التكبير وتصفح الصفحات.</p>
+          <!-- Left Callouts -->
+          <div class="callout-col">
+            <article class="callout-box accent-amber">
+              <div class="callout-head">
+                <span class="callout-num num-bg-amber">3</span>
+                <h3>مشاركة PDF أو تصدير Word</h3>
+              </div>
+              <p>بعد ما تتأكد من شكل الكشف وتكبره براحتك، تشاركه مباشرة كـ PDF للطباعة أو تصدّره Word على نفس بلانك القسم.</p>
+              <span class="callout-arrow-tag">مؤشّر على أزرار التصدير بالأسفل →</span>
             </article>
 
-            <article class="glass-card feature-row-card reveal delay-1">
-              <div class="card-accent-bar bar-emerald"></div>
-              <h3 class="text-emerald">تصدير مباشر على ملف القسم الأصلي</h3>
-              <p>تلوين تلقائي للحضور (ح أخضر)، الغياب (غ أحمر)، والمجاز (م أصفر) مع الحفاظ على تنسيق جدول القسم العربي.</p>
-            </article>
-
-            <article class="glass-card feature-row-card reveal delay-2">
-              <div class="card-accent-bar bar-blue"></div>
-              <h3 class="text-blue">فحص ذكي لما قبل التسليم</h3>
-              <p>يتحقق تلقائياً من وجود أعذار معلّقة أو محاضرات غير مكتملة قبل تصدير الكشف النهائي للطباعة أو المشاركة.</p>
+            <article class="callout-box accent-blue">
+              <div class="callout-head">
+                <span class="callout-num num-bg-blue">4</span>
+                <h3>فحص سريع قبل التسليم</h3>
+              </div>
+              <p>قبل التصدير ينبهك التطبيق إذا أكو محاضرة غير مكتملة أو عذر رسمي بعده ما مثبّت، حتى يطلع شغلك مضبوط.</p>
             </article>
           </div>
         </div>
@@ -357,106 +526,81 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════════ -->
-    <!-- SLIDE 6: PRIVACY & PRODUCTIVITY                                     -->
+    <!-- SLIDE 7: SETTINGS, LETTERHEAD & SECURITY WITH ARROWS                -->
     <!-- ═══════════════════════════════════════════════════════════════════ -->
     <section id="privacy" class="section">
       <div class="container">
         <div class="section-header reveal">
           <div class="header-accent accent-blue"></div>
           <div>
-            <span class="pill-badge badge-blue">الخصوصية والتنظيم</span>
-            <h2 class="section-title">أمان كامل لبياناتك وتنظيم ذكي لجدولك</h2>
-            <p class="section-subtitle">كل شيء محفوظ محلياً على جهازك — بلا خوادم خارجية وبلا تعقيد</p>
+            <span class="pill-badge badge-blue">الشاشة الخامسة • الفورمة والأمان</span>
+            <h2 class="section-title">بياناتك محمية داخل جهازك فقط</h2>
+            <p class="section-subtitle">تضبط الفورمة مرة وحدة، ونسخك الاحتياطية مشفّرة بالكامل</p>
           </div>
         </div>
 
-        <div class="cards-grid-2">
-          <article class="glass-card reveal">
-            <div class="card-accent-bar bar-emerald"></div>
-            <h3 class="text-emerald">يعمل 100% دون إنترنت</h3>
-            <p>لا يعتمد على الاتصال داخل القاعات؛ سرعة فورية واستقرار كامل في كل الأوقات.</p>
-          </article>
+        <div class="annotated-stage reveal">
+          <!-- Right Callouts -->
+          <div class="callout-col">
+            <article class="callout-box accent-emerald">
+              <div class="callout-head">
+                <span class="callout-num num-bg-emerald">1</span>
+                <h3>الفورمة المعتمدة للكلية</h3>
+              </div>
+              <p>تختار شعار الكلية وتثبّت النص العربي والإنكليزي مرة وحدة، وتنطبع تلقائياً على كل كشف حضور أو كتاب إنذار.</p>
+              <span class="callout-arrow-tag">← مؤشّر على بطاقة الفورمة</span>
+            </article>
 
-          <article class="glass-card reveal delay-1">
-            <div class="card-accent-bar bar-blue"></div>
-            <h3 class="text-blue">تشفير ونسخ احتياطي (.hader)</h3>
-            <p>قاعدة بيانات مشفّرة (SQLCipher)، قفل بالبصمة/PIN، ونسخ احتياطي مشفّر بـ AES-256 قابل للاستعادة بسهولة.</p>
-          </article>
-
-          <article class="glass-card reveal delay-2">
-            <div class="card-accent-bar bar-amber"></div>
-            <h3 class="text-amber">جدول محاضرات وتذكير تلقائي</h3>
-            <p>تثبيت مواعيد المحاضرات الأسبوعية مع إشعار تذكير قبل المحاضرة بـ 20 دقيقة وودجت للشاشة الرئيسية.</p>
-          </article>
-
-          <article class="glass-card reveal delay-3">
-            <div class="card-accent-bar bar-emerald"></div>
-            <h3 class="text-emerald">أعذار رسمية، ملاحظات، وإحصائيات</h3>
-            <p>إدارة إجازات الطلبة وأثرها الفوري على العقوبات، مع رسوم بيانية وإحصائيات واضحة لكل سكشن.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════════════════════ -->
-    <!-- FAQ SECTION (4 KEY QUESTIONS)                                       -->
-    <!-- ═══════════════════════════════════════════════════════════════════ -->
-    <section id="faq" class="section faq-section">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="header-accent accent-emerald"></div>
-          <div>
-            <span class="pill-badge badge-emerald">الأسئلة الشائعة</span>
-            <h2 class="section-title">إجابات سريعة لأهم استفسارات الأستاذ</h2>
+            <article class="callout-box accent-amber">
+              <div class="callout-head">
+                <span class="callout-num num-bg-amber">2</span>
+                <h3>قفل بالبصمة أو رمز PIN</h3>
+              </div>
+              <p>تقدر تقفل التطبيق حتى ما أحد يفتح قوائم الطلبة أو صور الأعذار الرسمية غيرك.</p>
+              <span class="callout-arrow-tag">← مؤشّر على خيار القفل</span>
+            </article>
           </div>
-        </div>
 
-        <div class="faq-list">
-          <div class="faq-item glass-panel reveal">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>هل يحتاج «حاضر» إلى اتصال بالإنترنت داخل القاعة؟</span>
-              <span class="faq-chevron" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>لا أبداً. التطبيق يعمل بنسبة 100% دون إنترنت من الاستيراد ورصد الحضور وحتى حساب العقوبات وتوليد ملفات Word و PDF والطباعة.</p>
+          <!-- Center Annotated Phone -->
+          <div class="annotated-phone-center">
+            <div class="phone-glow glow-blue"></div>
+            <div class="phone-mockup glass-frame zoomable-phone" data-tilt data-lightbox-caption="الإعدادات — الفورمة المعتمدة، القفل، والنسخ الاحتياطي المشفر">
+              <div class="phone-notch"></div>
+              <img src="assets/screen-settings.png" alt="شاشة الإعدادات والأمان في تطبيق حاضر" loading="lazy" decoding="async" />
+              <div class="phone-pins-layer" aria-hidden="true">
+                <span class="phone-pin pin-emerald" style="top: 41%; left: 50%;">1</span>
+                <span class="phone-pin pin-amber" style="top: 71%; left: 26%;">→ 2</span>
+                <span class="phone-pin pin-blue" style="top: 86%; left: 72%;">3 ←</span>
+              </div>
+              <span class="zoom-hint" aria-hidden="true">اضغط للتكبير</span>
             </div>
           </div>
 
-          <div class="faq-item glass-panel reveal delay-1">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>هل يعمل التطبيق مع أي نموذج Word (بلانك) من القسم؟</span>
-              <span class="faq-chevron" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>نعم، يقرأ التطبيق جداول ملفات (.docx) تلقائياً ويحفظها كقالب جاهز للملء، كما يتيح اختيار الجدول والأعمدة يدوياً ويعالج الجداول العربية المعكوسة تلقائياً.</p>
-            </div>
-          </div>
+          <!-- Left Callouts -->
+          <div class="callout-col">
+            <article class="callout-box accent-blue">
+              <div class="callout-head">
+                <span class="callout-num num-bg-blue">3</span>
+                <h3>نسخ احتياطي مشفّر (.hader)</h3>
+              </div>
+              <p>تأخذ نسخة مشفّرة لكل قوائمك وبلانكاتك وصور الأعذار، تحفظها أو ترسلها خارج الهاتف، وإذا بدّلت جهازك ترجّع كلشي بضغطة زر.</p>
+              <span class="callout-arrow-tag">مؤشّر على النسخ الاحتياطي →</span>
+            </article>
 
-          <div class="faq-item glass-panel reveal delay-2">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>ماذا لو غيّرت هاتفي أو أردت الاحتفاظ بنسخة آمنة من بياناتي؟</span>
-              <span class="faq-chevron" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>يمكنك إنشاء نسخة احتياطية مشفّرة بالكامل بامتداد (.hader) بكلمة مرور من اختيارك، وحفظها أو نقلها لأي هاتف آخر واستعادتها بضغطة زر دون فقدان أي سجل أو بلانك.</p>
-            </div>
-          </div>
-
-          <div class="faq-item glass-panel reveal delay-3">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>أين تُحفظ بيانات الطلبة وسجلات الحضور؟</span>
-              <span class="faq-chevron" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-answer">
-              <p>تُحفظ جميع البيانات محلياً على جهازك فقط داخل قاعدة بيانات مشفّرة (SQLCipher)، مع خيار قفل التطبيق بالبصمة أو رمز PIN — لا توجد أي خوادم خارجية أو مشاركة للبيانات.</p>
-            </div>
+            <article class="callout-box accent-emerald">
+              <div class="callout-head">
+                <span class="callout-num num-bg-emerald">4</span>
+                <h3>تذكيرات وودجت للشاشة</h3>
+              </div>
+              <p>ينبهك قبل كل محاضرة بـ 20 دقيقة، ويعرض محاضراتك القادمة على شاشة الهاتف الرئيسية بدون إظهار أي اسم طالب.</p>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════════ -->
-    <!-- PLATFORMS AVAILABILITY STRIP (ANDROID / iOS / WINDOWS)              -->
+    <!-- SLIDE 8: PLATFORMS AVAILABILITY STRIP                               -->
     <!-- ═══════════════════════════════════════════════════════════════════ -->
     <section id="platforms" class="section platforms-section">
       <div class="container">
@@ -540,27 +684,35 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════════ -->
-    <!-- SLIDE 7: CLOSING & THANK YOU                                        -->
+    <!-- SLIDE 9: CLOSING SIGNATURE                                          -->
     <!-- ═══════════════════════════════════════════════════════════════════ -->
     <section id="closing" class="section closing-section">
       <div class="container">
         <div class="closing-card glass-panel reveal">
           <h2 class="closing-signature">أنا حسن وهذا كان حاضر</h2>
-          <p class="closing-sub">Hader (حاضر) • منظومة الأستاذ الجامعي الذكية</p>
+          <p class="closing-sub">Hader (حاضر) • تطبيق الأستاذ الجامعي</p>
           <div class="closing-footer-note">جميع الحقوق محفوظة © 2026 — Hader</div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Latest News & Changelog Glass Modal (Beta 1.1.2) -->
+  <!-- Floating Presentation Slide Controls -->
+  <div class="presentation-bar" role="region" aria-label="التحكم بالعرض التقديمي">
+    <button type="button" class="pres-btn" id="presPrevBtn" title="الشريحة السابقة (سهم يمين)">→ السابق</button>
+    <span class="pres-counter" id="presCounter">1 / 9</span>
+    <button type="button" class="pres-btn" id="presNextBtn" title="الشريحة التالية (سهم يسار)">التالي ←</button>
+    <button type="button" class="pres-btn" id="presFullscreenBtn" title="ملء الشاشة">⛶ عرض</button>
+  </div>
+
+  <!-- Latest News Glass Modal (Concise Platform Releases Only) -->
   <div class="news-backdrop" id="newsModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle">
     <div class="news-modal glass-panel">
       <div class="news-modal-header">
         <div>
-          <span class="pill-badge badge-emerald">إصدار تجريبي مؤسسي • Beta 1.1.2</span>
-          <h2 id="newsModalTitle" class="news-modal-title">آخر أخبار وتحديثات حاضر</h2>
-          <p class="news-modal-sub">أبرز التطويرات الجديدة المنجزة استعداداً للاعتماد الرسمي في الكلية</p>
+          <span class="pill-badge badge-emerald">الإصدار الحالي • Beta 1.1.2</span>
+          <h2 id="newsModalTitle" class="news-modal-title">إصدارات حاضر</h2>
+          <p class="news-modal-sub">سجل النسخ الصادرة على المنصات</p>
         </div>
         <button type="button" class="lightbox-close news-close-btn" id="newsCloseBtn" aria-label="إغلاق">✕</button>
       </div>
