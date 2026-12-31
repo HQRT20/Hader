@@ -331,75 +331,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 10. Presentation Slide Deck Mode (Prev/Next + Arrow Keys + Fullscreen)
-  const slideList = Array.from(document.querySelectorAll("main section[id]"));
-  const presPrevBtn = document.getElementById("presPrevBtn");
-  const presNextBtn = document.getElementById("presNextBtn");
-  const presCounter = document.getElementById("presCounter");
-  const presFullscreenBtn = document.getElementById("presFullscreenBtn");
-
-  function getCurrentSlideIndex() {
-    const scrollTop = window.scrollY || window.pageYOffset || 0;
-    const docHeight = Math.max(
-      document.documentElement.scrollHeight,
-      document.body ? document.body.scrollHeight : 0
-    );
-    if (slideList.length > 0 && scrollTop + window.innerHeight >= docHeight - 60) {
-      return slideList.length - 1;
-    }
-    let idx = 0;
-    const triggerY = scrollTop + Math.min(280, window.innerHeight * 0.35);
-    slideList.forEach((sec, i) => {
-      if (triggerY >= sec.offsetTop) idx = i;
-    });
-    return idx;
-  }
-
-  function updatePresCounter() {
-    if (!presCounter || slideList.length === 0) return;
-    const idx = getCurrentSlideIndex();
-    presCounter.textContent = `${idx + 1} / ${slideList.length}`;
-  }
-
-  function goToSlide(index) {
-    if (slideList.length === 0) return;
-    const clamped = Math.max(0, Math.min(slideList.length - 1, index));
-    slideList[clamped].scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
-  }
-
-  window.addEventListener("scroll", updatePresCounter, { passive: true });
-  updatePresCounter();
-
-  if (presPrevBtn) presPrevBtn.addEventListener("click", () => goToSlide(getCurrentSlideIndex() - 1));
-  if (presNextBtn) presNextBtn.addEventListener("click", () => goToSlide(getCurrentSlideIndex() + 1));
-
-  if (presFullscreenBtn) {
-    presFullscreenBtn.addEventListener("click", () => {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen?.().catch(() => {});
-      } else {
-        document.exitFullscreen?.().catch(() => {});
-      }
-    });
-  }
-
-  document.addEventListener("keydown", (e) => {
-    const modalOpen =
-      (newsModal && newsModal.classList.contains("open")) ||
-      (lightbox && lightbox.classList.contains("open"));
-    if (modalOpen) return;
-    if (e.target && ["INPUT", "TEXTAREA", "BUTTON"].includes(e.target.tagName)) return;
-
-    if (e.key === "PageDown" || e.key === "ArrowLeft") {
-      e.preventDefault();
-      goToSlide(getCurrentSlideIndex() + 1);
-    } else if (e.key === "PageUp" || e.key === "ArrowRight") {
-      e.preventDefault();
-      goToSlide(getCurrentSlideIndex() - 1);
-    }
-  });
-
-  // 11. Smooth FAQ Accordion
+  // 10. Smooth FAQ Accordion
   const faqItems = document.querySelectorAll(".faq-item");
   faqItems.forEach((item) => {
     const btn = item.querySelector(".faq-question");

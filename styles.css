@@ -1779,58 +1779,6 @@ body {
   color: var(--on-accent);
 }
 
-/* ── Floating Presentation Slide Deck Bar ────────────────────────────────── */
-.presentation-bar {
-  position: fixed;
-  bottom: 18px;
-  left: 18px;
-  z-index: 60;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: rgba(14, 18, 25, 0.86);
-  backdrop-filter: blur(18px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
-}
-
-.pres-btn {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text-primary);
-  font-family: inherit;
-  font-size: 0.8rem;
-  font-weight: 700;
-  height: 34px;
-  padding: 0 12px;
-  border-radius: 999px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  white-space: nowrap;
-  flex-shrink: 0;
-  line-height: 1;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.pres-btn:hover {
-  background: rgba(16, 185, 129, 0.22);
-  border-color: rgba(16, 185, 129, 0.6);
-  color: #6ee7b7;
-}
-
-.pres-counter {
-  font-size: 0.78rem;
-  font-weight: 800;
-  color: var(--emerald);
-  padding: 0 6px;
-  white-space: nowrap;
-}
-
 @media (max-width: 960px) {
   .annotated-stage {
     grid-template-columns: 1fr;
@@ -1838,12 +1786,6 @@ body {
   }
   .annotated-phone-center {
     order: -1;
-  }
-  .presentation-bar {
-    bottom: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    max-width: calc(100vw - 16px);
   }
 }
 
@@ -1860,25 +1802,6 @@ body {
     flex: 1 1 auto;
     font-size: 0.76rem;
     padding: 7px 8px;
-  }
-
-  .presentation-bar {
-    gap: 6px;
-    padding: 6px 10px;
-    bottom: max(12px, env(safe-area-inset-bottom));
-    max-width: calc(100vw - 20px);
-  }
-
-  .pres-btn {
-    font-size: 0.78rem;
-    height: 34px;
-    padding: 0 12px;
-    white-space: nowrap;
-  }
-
-  .pres-counter {
-    font-size: 0.78rem;
-    padding: 0 6px;
   }
 
   .slide-screen-switcher {
@@ -1952,13 +1875,6 @@ body {
   .phone-glow {
     width: 220px;
     height: 340px;
-  }
-}
-
-/* Small Phones (<= 480px) */
-@media (max-width: 480px) {
-  #presFullscreenBtn {
-    display: none;
   }
 }
 
