@@ -340,13 +340,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function getCurrentSlideIndex() {
     const scrollTop = window.scrollY || window.pageYOffset || 0;
-    const docHeight = document.documentElement.scrollHeight;
-    if (slideList.length > 0 && scrollTop + window.innerHeight >= docHeight - 24) {
+    const docHeight = Math.max(
+      document.documentElement.scrollHeight,
+      document.body ? document.body.scrollHeight : 0
+    );
+    if (slideList.length > 0 && scrollTop + window.innerHeight >= docHeight - 60) {
       return slideList.length - 1;
     }
     let idx = 0;
+    const triggerY = scrollTop + Math.min(280, window.innerHeight * 0.35);
     slideList.forEach((sec, i) => {
-      if (scrollTop >= sec.offsetTop - 260) idx = i;
+      if (triggerY >= sec.offsetTop) idx = i;
     });
     return idx;
   }
