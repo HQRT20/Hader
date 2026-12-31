@@ -2025,6 +2025,13 @@ body {
   z-index: 2;
 }
 
+.brand-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+}
+
 .desktop-highlights {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2032,8 +2039,81 @@ body {
   width: 100%;
 }
 
+.desktop-highlights-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ── 3-Step Daily Workflow Ribbon ────────────────────────────────────────── */
+.workflow-ribbon {
+  margin-top: 28px;
+  padding: 26px 24px;
+  border-color: rgba(16, 185, 129, 0.30);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.07), rgba(14, 22, 34, 0.72) 55%, rgba(96, 165, 250, 0.06));
+}
+
+.workflow-ribbon-head {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.workflow-ribbon-head h3 {
+  margin: 10px 0 0;
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  font-weight: 900;
+  color: var(--text-primary);
+}
+
+.workflow-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.workflow-step {
+  padding: 18px 18px 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.workflow-step:hover {
+  transform: translateY(-4px);
+  border-color: rgba(16, 185, 129, 0.42);
+}
+
+.wf-step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  font-weight: 900;
+  margin-bottom: 2px;
+}
+
+.workflow-step h4 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.workflow-step p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
 @media (max-width: 900px) {
-  .desktop-highlights {
+  .workflow-steps-grid,
+  .desktop-highlights,
+  .desktop-highlights-4 {
     grid-template-columns: 1fr;
   }
   .laptop-lid {
@@ -2154,5 +2234,550 @@ body {
   }
   .req-list li strong {
     text-align: right;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   QUANTUM-LEAP 3D EXPERIENCE (Canvas Constellation, 3D Hero, 3D Sync Bridge)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-icon img {
+  display: block;
+  width: 38px;
+  height: 38px;
+  max-width: 38px;
+  max-height: 38px;
+  border-radius: 10px;
+}
+
+.nav-links a,
+.nav-actions .btn-sm {
+  white-space: nowrap;
+}
+
+.bg-3d-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.72;
+  z-index: 0;
+}
+
+/* Dynamic Specular Glass Glare inside 3D Phone & Laptop screens */
+.glass-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle 220px at var(--gx, 50%) var(--gy, 20%),
+    rgba(255, 255, 255, 0.22),
+    rgba(16, 185, 129, 0.06) 40%,
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+[data-tilt]:hover .glass-glare,
+.eco3d-phone:hover .glass-glare,
+.eco3d-laptop:hover .glass-glare {
+  opacity: 1;
+}
+
+/* 3D Hero Stage & Floating Depth Badges (isolated layers -> zero GPU z-fighting) */
+.hero-stage-3d {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-stage-3d .phone-glow {
+  z-index: 0;
+}
+
+.phone-3d-body {
+  position: relative;
+  z-index: 2;
+  backface-visibility: hidden;
+  will-change: transform;
+  box-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.82),
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 55px rgba(16, 185, 129, 0.18);
+}
+
+.hero-float-badge {
+  position: absolute;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(12, 16, 24, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: float3dBadge 5.2s ease-in-out infinite;
+}
+
+.fbadge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot-emerald { background: #34d399; box-shadow: 0 0 10px #10b981; }
+.dot-blue { background: #60a5fa; box-shadow: 0 0 10px #3b82f6; }
+.dot-amber { background: #fbbf24; box-shadow: 0 0 10px #f59e0b; }
+
+.badge-pos-1 {
+  top: 44px;
+  right: -24px;
+  animation-delay: 0s;
+}
+
+.badge-pos-2 {
+  top: 48%;
+  left: -14px;
+  animation-delay: -1.7s;
+}
+
+.badge-pos-3 {
+  bottom: 92px;
+  right: -18px;
+  animation-delay: -3.2s;
+}
+
+@keyframes float3dBadge {
+  0%, 100% { transform: translate(var(--px, 0px), var(--py, 0px)) translateY(0px); }
+  50% { transform: translate(var(--px, 0px), var(--py, 0px)) translateY(-7px); }
+}
+
+/* Cursor-tracked radial spotlight for callouts & workflow cards */
+.callout-box,
+.workflow-step,
+.req-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.callout-box::after,
+.workflow-step::after,
+.req-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    circle 210px at var(--mx, 50%) var(--my, 50%),
+    rgba(16, 185, 129, 0.14),
+    transparent 68%
+  );
+}
+
+.callout-box:hover::after,
+.workflow-step:hover::after,
+.req-card:hover::after {
+  opacity: 1;
+}
+
+/* ── Interactive 3D Ecosystem Sync Bridge (#ecosystem-3d) ────────────────── */
+.eco3d-panel {
+  position: relative;
+  padding: 40px 28px 30px;
+  overflow: hidden;
+  border-color: rgba(16, 185, 129, 0.32);
+  background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.12), rgba(8, 12, 18, 0.86) 65%);
+}
+
+/* Perspective 3D glowing grid floor */
+.eco3d-floor {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -40px;
+  height: 210px;
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 165, 250, 0.14) 1px, transparent 1px);
+  background-size: 38px 38px;
+  transform: perspective(500px) rotateX(68deg);
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 35%, black, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 35%, black, transparent 78%);
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.eco3d-stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(170px, 210px) minmax(130px, 1fr) minmax(280px, 430px);
+  align-items: center;
+  justify-items: center;
+  gap: 18px;
+  perspective: 1400px;
+  padding: 14px 6px 26px;
+}
+
+.eco3d-device {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.eco3d-device-tag {
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 14, 22, 0.72);
+}
+
+.eco3d-phone {
+  position: relative;
+  width: 176px;
+  aspect-ratio: 9 / 19.4;
+  border-radius: 28px;
+  padding: 7px;
+  background: linear-gradient(145deg, #1f2735, #090c12);
+  border: 1.5px solid rgba(16, 185, 129, 0.45);
+  box-shadow:
+    -18px 26px 50px rgba(0, 0, 0, 0.75),
+    0 0 36px rgba(16, 185, 129, 0.18);
+  transform: perspective(1000px) rotateY(-14deg) rotateX(4deg);
+  backface-visibility: hidden;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.eco3d-phone:hover {
+  transform: perspective(1000px) rotateY(-4deg) rotateX(1deg) translateY(-6px) scale(1.03);
+  box-shadow: -8px 30px 60px rgba(0, 0, 0, 0.8), 0 0 48px rgba(16, 185, 129, 0.32);
+}
+
+.eco3d-phone img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 21px;
+  display: block;
+}
+
+.eco3d-laptop {
+  width: 100%;
+  max-width: 410px;
+  transform: rotateY(15deg) rotateX(6deg);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.eco3d-laptop:hover {
+  transform: rotateY(5deg) rotateX(2deg) translateY(-6px) scale(1.02);
+}
+
+.eco3d-laptop-lid {
+  position: relative;
+  padding: 10px 10px 12px;
+  border-radius: 18px 18px 5px 5px;
+  background: linear-gradient(145deg, #232b3a, #0b0f17);
+  border: 1.5px solid rgba(96, 165, 250, 0.45);
+  box-shadow:
+    18px 26px 55px rgba(0, 0, 0, 0.78),
+    0 0 42px rgba(96, 165, 250, 0.16);
+}
+
+.eco3d-laptop-screen {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #06090e;
+}
+
+.eco3d-laptop-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.eco3d-laptop-base {
+  height: 13px;
+  width: 108%;
+  margin-right: -4%;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(180deg, #3a4659, #151b26);
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.7);
+}
+
+/* Glowing 3D Data Sync Beam & Core */
+.eco3d-bridge {
+  position: relative;
+  width: 100%;
+  min-height: 110px;
+  display: grid;
+  place-items: center;
+}
+
+.eco3d-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 4px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(96, 165, 250, 0.35), rgba(16, 185, 129, 0.55), rgba(96, 165, 250, 0.35));
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.45);
+  overflow: hidden;
+}
+
+.eco3d-pulse {
+  position: absolute;
+  top: -1px;
+  width: 44px;
+  height: 6px;
+  border-radius: 999px;
+}
+
+.pulse-fwd {
+  background: linear-gradient(90deg, transparent, #34d399, #ffffff);
+  box-shadow: 0 0 14px #10b981;
+  animation: beamRightToLeft 1.9s linear infinite;
+}
+
+.pulse-rev {
+  background: linear-gradient(90deg, #ffffff, #60a5fa, transparent);
+  box-shadow: 0 0 14px #3b82f6;
+  animation: beamLeftToRight 1.9s linear infinite;
+}
+
+.pulse-fwd.p2 { animation-delay: -0.95s; }
+.pulse-rev.p4 { animation-delay: -0.95s; }
+
+/* Mode-specific beam visibility */
+.eco3d-panel[data-sync-mode="to-pc"] .pulse-rev { opacity: 0; }
+.eco3d-panel[data-sync-mode="to-phone"] .pulse-fwd { opacity: 0; }
+
+@keyframes beamRightToLeft {
+  0% { right: -44px; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { right: 100%; opacity: 0; }
+}
+
+@keyframes beamLeftToRight {
+  0% { left: -44px; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+.eco3d-qr-core {
+  position: relative;
+  z-index: 4;
+  width: 106px;
+  height: 112px;
+  border-radius: 24px;
+  background: linear-gradient(155deg, #0d1d1c 0%, #09111b 55%, #0c1724 100%);
+  border: 1.5px solid rgba(52, 211, 153, 0.58);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.72),
+    0 0 38px rgba(16, 185, 129, 0.28),
+    inset 0 1px 12px rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  animation: qrCoreFloat 3.8s ease-in-out infinite;
+}
+
+.eco3d-qr-halo {
+  position: absolute;
+  inset: -14px;
+  border-radius: 32px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.24), rgba(96, 165, 250, 0.08) 55%, transparent 75%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 4 Viewfinder Scanner Corner Brackets */
+.eco3d-qr-corners {
+  position: absolute;
+  inset: 7px;
+  pointer-events: none;
+}
+
+.q-c {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: #34d399;
+  border-style: solid;
+  border-width: 0;
+}
+
+.q-tl { top: 0; left: 0; border-top-width: 2.5px; border-left-width: 2.5px; border-top-left-radius: 6px; }
+.q-tr { top: 0; right: 0; border-top-width: 2.5px; border-right-width: 2.5px; border-top-right-radius: 6px; }
+.q-bl { bottom: 0; left: 0; border-bottom-width: 2.5px; border-left-width: 2.5px; border-bottom-left-radius: 6px; }
+.q-br { bottom: 0; right: 0; border-bottom-width: 2.5px; border-right-width: 2.5px; border-bottom-right-radius: 6px; }
+
+.eco3d-qr-matrix {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.eco3d-qr-matrix svg {
+  width: 52px;
+  height: 52px;
+  display: block;
+}
+
+/* Live glowing laser scanline sweeping over the QR matrix */
+.eco3d-scanline {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #34d399, #ffffff, #34d399, transparent);
+  box-shadow: 0 0 12px #10b981, 0 0 22px rgba(52, 211, 153, 0.8);
+  animation: qrLaserSweep 2.4s ease-in-out infinite;
+}
+
+@keyframes qrLaserSweep {
+  0%, 100% { top: 4px; opacity: 0.9; }
+  50% { top: calc(100% - 6px); opacity: 1; }
+}
+
+.eco3d-qr-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #e2f9f0;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+@keyframes qrCoreFloat {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-6px) scale(1.03); }
+}
+
+.eco3d-controls {
+  position: relative;
+  z-index: 2;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.eco3d-mode-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.eco-mode-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.eco-mode-btn:hover {
+  border-color: rgba(16, 185, 129, 0.55);
+  color: var(--text-primary);
+}
+
+.eco-mode-btn.active {
+  background: linear-gradient(135deg, #34d399, #10b981);
+  border-color: transparent;
+  color: #04130d;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.38);
+}
+
+.eco3d-status-desc {
+  margin: 0;
+  max-width: 680px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 920px) {
+  .hero-float-badge {
+    display: none;
+  }
+  .eco3d-panel {
+    padding: 24px 14px 22px;
+  }
+  .eco3d-stage {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 6px 0 14px;
+  }
+  .eco3d-phone {
+    width: 156px;
+    transform: rotateY(0deg) rotateX(0deg);
+  }
+  .eco3d-laptop {
+    max-width: 340px;
+    transform: rotateY(0deg) rotateX(0deg);
+  }
+  .eco3d-bridge {
+    min-height: 86px;
+  }
+  .eco3d-track {
+    width: 4px;
+    height: 100%;
+    left: 50%;
+    right: auto;
+    top: 0;
+    transform: translateX(-50%);
   }
 }

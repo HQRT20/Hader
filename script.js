@@ -207,9 +207,9 @@ document.addEventListener("DOMContentLoaded", () => {
     statNums.forEach(showFinalStat);
   }
 
-  // 5. Mouse-Tracking Glass Specular Spotlight (desktop pointer only)
+  // 5. Mouse-Tracking Glass Specular Spotlight (cards, callouts, workflow steps, requirements)
   if (!isTouchDevice && !prefersReducedMotion) {
-    document.querySelectorAll(".glass-card").forEach((card) => {
+    document.querySelectorAll(".glass-card, .callout-box, .workflow-step, .req-card").forEach((card) => {
       card.addEventListener("mousemove", (e) => {
         const rect = card.getBoundingClientRect();
         const x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -219,18 +219,174 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    // 6. Subtle 3D Tilt on Phone Mockups
-    document.querySelectorAll("[data-tilt]").forEach((phone) => {
-      phone.addEventListener("mousemove", (e) => {
-        const rect = phone.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        phone.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+    // 6. Enhanced True 3D Tilt + Dynamic Specular Glass Glare on Phone & Laptop Mockups
+    document.querySelectorAll("[data-tilt]").forEach((el) => {
+      el.addEventListener("mousemove", (e) => {
+        const rect = el.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width;
+        const ny = (e.clientY - rect.top) / rect.height;
+        const x = nx - 0.5;
+        const y = ny - 0.5;
+        el.style.transform = `perspective(1100px) rotateY(${x * 13}deg) rotateX(${-y * 10}deg) translateY(-5px)`;
+        el.style.setProperty("--gx", `${(nx * 100).toFixed(1)}%`);
+        el.style.setProperty("--gy", `${(ny * 100).toFixed(1)}%`);
       });
-      phone.addEventListener("mouseleave", () => {
-        phone.style.transform = "perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0px)";
+      el.addEventListener("mouseleave", () => {
+        el.style.transform = "perspective(1100px) rotateY(0deg) rotateX(0deg) translateY(0px)";
       });
     });
+
+    // 6b. 3D Parallax Depth Shift on Hero Floating Badges
+    const heroStage = document.getElementById("heroPhoneStage");
+    if (heroStage) {
+      const badges = heroStage.querySelectorAll(".hero-float-badge");
+      heroStage.addEventListener("mousemove", (e) => {
+        const rect = heroStage.getBoundingClientRect();
+        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 18;
+        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 14;
+        badges.forEach((b, idx) => {
+          const depth = 0.7 + idx * 0.35;
+          b.style.setProperty("--px", `${(dx * depth).toFixed(1)}px`);
+          b.style.setProperty("--py", `${(dy * depth).toFixed(1)}px`);
+        });
+      });
+      heroStage.addEventListener("mouseleave", () => {
+        badges.forEach((b) => {
+          b.style.setProperty("--px", "0px");
+          b.style.setProperty("--py", "0px");
+        });
+      });
+    }
+  }
+
+  // 6c. Interactive 3D Ecosystem Sync Mode Switcher
+  const ecoPanel = document.getElementById("eco3dPanel");
+  const ecoDesc = document.getElementById("eco3dDesc");
+  const ecoBtns = document.querySelectorAll(".eco-mode-btn");
+  ecoBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.dataset.mode;
+      if (!ecoPanel || !mode) return;
+      ecoBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      ecoPanel.setAttribute("data-sync-mode", mode);
+      if (ecoDesc && btn.dataset.desc) {
+        ecoDesc.textContent = btn.dataset.desc;
+      }
+    });
+  });
+
+  // 6d. Lightweight 3D Perspective Particle Constellation Canvas (zero dependencies, 60fps)
+  const canvas3d = document.getElementById("bg3dCanvas");
+  if (canvas3d && !prefersReducedMotion) {
+    const ctx = canvas3d.getContext("2d");
+    if (ctx) {
+      let w = 0;
+      let h = 0;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const count = isTouchDevice ? 32 : 58;
+      const focal = 420;
+      const palette = [
+        [52, 211, 153],  // emerald
+        [96, 165, 250],  // blue
+        [251, 191, 36],  // amber
+      ];
+      const nodes = Array.from({ length: count }, (_, i) => ({
+        x: (Math.random() - 0.5) * 1400,
+        y: (Math.random() - 0.5) * 900,
+        z: Math.random() * 800 + 120,
+        vz: 0.32 + Math.random() * 0.45,
+        c: palette[i % palette.length],
+        r: 1.4 + Math.random() * 1.6,
+      }));
+      let mouseX = 0;
+      let mouseY = 0;
+      let targetX = 0;
+      let targetY = 0;
+      let animId = 0;
+
+      function resize3d() {
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas3d.width = Math.floor(w * dpr);
+        canvas3d.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize3d();
+      window.addEventListener("resize", resize3d, { passive: true });
+
+      if (!isTouchDevice) {
+        window.addEventListener(
+          "mousemove",
+          (e) => {
+            targetX = (e.clientX / Math.max(1, w) - 0.5) * 90;
+            targetY = (e.clientY / Math.max(1, h) - 0.5) * 60;
+          },
+          { passive: true }
+        );
+      }
+
+      function render3d() {
+        if (document.hidden) {
+          animId = requestAnimationFrame(render3d);
+          return;
+        }
+        mouseX += (targetX - mouseX) * 0.04;
+        mouseY += (targetY - mouseY) * 0.04;
+        ctx.clearRect(0, 0, w, h);
+
+        const projected = [];
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.z -= n.vz;
+          if (n.z < 70) {
+            n.z = 920;
+            n.x = (Math.random() - 0.5) * 1400;
+            n.y = (Math.random() - 0.5) * 900;
+          }
+          const scale = focal / n.z;
+          const sx = w * 0.5 + (n.x - mouseX * 1.4) * scale;
+          const sy = h * 0.5 + (n.y - mouseY * 1.4) * scale;
+          const alpha = Math.max(0, Math.min(0.75, (1 - n.z / 950) * 0.85));
+          projected.push({ sx, sy, scale, alpha, c: n.c, r: n.r });
+        }
+
+        // Draw subtle depth-faded 3D constellation edges
+        for (let i = 0; i < projected.length; i++) {
+          const a = projected[i];
+          for (let j = i + 1; j < projected.length; j++) {
+            const b = projected[j];
+            const dx = a.sx - b.sx;
+            const dy = a.sy - b.sy;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 18500) {
+              const lineAlpha = (1 - distSq / 18500) * Math.min(a.alpha, b.alpha) * 0.28;
+              ctx.strokeStyle = `rgba(${a.c[0]}, ${a.c[1]}, ${a.c[2]}, ${lineAlpha.toFixed(3)})`;
+              ctx.lineWidth = 0.85;
+              ctx.beginPath();
+              ctx.moveTo(a.sx, a.sy);
+              ctx.lineTo(b.sx, b.sy);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Draw glowing 3D particles
+        for (let i = 0; i < projected.length; i++) {
+          const p = projected[i];
+          const rad = Math.max(0.8, p.r * p.scale * 1.15);
+          ctx.fillStyle = `rgba(${p.c[0]}, ${p.c[1]}, ${p.c[2]}, ${p.alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, rad, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        animId = requestAnimationFrame(render3d);
+      }
+
+      animId = requestAnimationFrame(render3d);
+      window.addEventListener("beforeunload", () => cancelAnimationFrame(animId));
+    }
   }
 
   // 7. Hero Phone Interactive Screen Switcher (race-condition safe)

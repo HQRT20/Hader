@@ -15,14 +15,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=166" />
+  <link rel="stylesheet" href="styles.css?v=215" />
 </head>
 <body>
   <!-- Scroll Progress Bar -->
   <div class="scroll-progress" id="scrollProgress"></div>
 
-  <!-- Ambient Liquid Glass Orbs -->
+  <!-- Ambient Liquid Glass Orbs + Interactive 3D Depth Constellation -->
   <div class="ambient-bg" aria-hidden="true">
+    <canvas id="bg3dCanvas" class="bg-3d-canvas"></canvas>
     <div class="orb orb-emerald"></div>
     <div class="orb orb-blue"></div>
     <div class="orb orb-amber"></div>
@@ -34,7 +35,7 @@
     <nav class="navbar glass-panel">
       <a href="#hero" class="brand">
         <span class="brand-icon" aria-hidden="true">
-          <img src="assets/favicon.svg?v=163" alt="أيقونة تطبيق حاضر" width="38" height="38" style="display:block;width:100%;height:100%;border-radius:10px;" />
+          <img src="assets/favicon.svg?v=163" alt="أيقونة تطبيق حاضر" width="38" height="38" />
         </span>
         <span class="brand-text">
           <strong>حاضر</strong>
@@ -44,12 +45,13 @@
 
       <ul class="nav-links" id="navLinks">
         <li><a href="#problem">المشكلة</a></li>
+        <li><a href="#ecosystem-3d">المنظومة 3D</a></li>
         <li><a href="#sections-tour">القوائم</a></li>
-        <li><a href="#desktop-tour">نسخة الويندوز</a></li>
+        <li><a href="#desktop-tour">الويندوز</a></li>
         <li><a href="#attendance-tour">الحضور</a></li>
         <li><a href="#penalties">العقوبات</a></li>
         <li><a href="#preview">المعاينة</a></li>
-        <li><a href="#privacy">الأمان والمزامنة</a></li>
+        <li><a href="#privacy">الأمان</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -71,7 +73,7 @@
                 <path d="M10 6h8v4h-8V6Z"/>
               </svg>
               <span>آخر الأخبار</span>
-              <span class="news-ver-tag">1.6.0 R • Win 0.1.0</span>
+              <span class="news-ver-tag">Android • Win 1.2.1</span>
             </button>
             <button type="button" class="share-action-pill" id="shareSiteBtn" aria-label="مشاركة الموقع">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -98,7 +100,7 @@
         <div class="hero-content reveal">
           <div class="pill-badge badge-emerald">
             <span class="pulse-dot"></span>
-            متوفر للأندرويد (1.6.0 R) والويندوز (0.1.0) • بدون إنترنت
+            متوفر للأندرويد والويندوز (1.2.1) • 100% بدون إنترنت
           </div>
 
           <h1 class="hero-title">
@@ -139,21 +141,37 @@
         </div>
 
         <div class="hero-visual reveal delay-1">
-          <div class="phone-stage" id="heroPhoneStage">
+          <div class="phone-stage hero-stage-3d" id="heroPhoneStage">
             <div class="phone-glow"></div>
-            <div class="phone-mockup glass-frame zoomable-phone" data-tilt data-lightbox-caption="شاشة القوائم الرئيسية في تطبيق حاضر">
+
+            <!-- 3D Floating Depth Badges (orbiting in Z-space) -->
+            <div class="hero-float-badge badge-pos-1" aria-hidden="true">
+              <span class="fbadge-dot dot-emerald"></span>
+              <span>تشفير AES-256 محلي</span>
+            </div>
+            <div class="hero-float-badge badge-pos-2" aria-hidden="true">
+              <span class="fbadge-dot dot-blue"></span>
+              <span>مزامنة QR بدون إنترنت</span>
+            </div>
+            <div class="hero-float-badge badge-pos-3" aria-hidden="true">
+              <span class="fbadge-dot dot-amber"></span>
+              <span>Word &amp; PDF ملوّن</span>
+            </div>
+
+            <div class="phone-mockup phone-3d-body glass-frame zoomable-phone" data-tilt data-lightbox-caption="شاشة القوائم الرئيسية في تطبيق حاضر">
               <div class="phone-notch"></div>
-              <img src="assets/screen-sections.png?v=114" alt="شاشة القوائم في تطبيق حاضر" id="heroPhoneImg" />
+              <div class="glass-glare" aria-hidden="true"></div>
+              <img src="assets/screen-sections.png?v=214" alt="شاشة القوائم في تطبيق حاضر" id="heroPhoneImg" />
               <span class="zoom-hint" aria-hidden="true">اضغط للتكبير</span>
             </div>
 
             <!-- Interactive Screen Switcher Pills -->
             <div class="screen-switcher glass-panel">
-              <button class="switch-btn active" data-img="assets/screen-sections.png?v=163" data-caption="شاشة القوائم ومجلدات الأقسام">القوائم</button>
-              <button class="switch-btn" data-img="assets/screen-home.png?v=163" data-caption="شاشة اليوم والمواعيد المثبّتة">اليوم</button>
-              <button class="switch-btn" data-img="assets/screen-penalties.png?v=163" data-caption="العقوبات والأرشيف الدائم المحمي">العقوبات</button>
-              <button class="switch-btn" data-img="assets/screen-preview.png?v=163" data-caption="معاينة الكشف قبل التصدير مع التكبير بإصبعين">المعاينة</button>
-              <button class="switch-btn" data-img="assets/screen-settings.png?v=163" data-caption="الفورمة الرسمية والنسخ الاحتياطي">الإعدادات</button>
+              <button class="switch-btn active" data-img="assets/screen-sections.png?v=214" data-caption="شاشة القوائم ومجلدات الأقسام">القوائم</button>
+              <button class="switch-btn" data-img="assets/screen-home.png?v=214" data-caption="شاشة اليوم والمواعيد المثبّتة">اليوم</button>
+              <button class="switch-btn" data-img="assets/screen-penalties.png?v=214" data-caption="العقوبات والأرشيف الدائم المحمي">العقوبات</button>
+              <button class="switch-btn" data-img="assets/screen-preview.png?v=214" data-caption="معاينة الكشف الرسمي الملوّن مع التكبير بإصبعين">المعاينة</button>
+              <button class="switch-btn" data-img="assets/screen-settings.png?v=214" data-caption="الفورمة الرسمية والنسخ الاحتياطي ومزامنة QR">الإعدادات</button>
             </div>
           </div>
         </div>
@@ -203,6 +221,144 @@
             <p>ترتيب كشف الغيابات الشهري وكتابة كتاب الإنذار الرسمي بالفورما والتواقيع ياخذ جهد إضافي خارج وقت المحاضرة.</p>
           </article>
         </div>
+
+        <!-- 3-Step Visual Journey Ribbon (Easy 30-Second Explanation) -->
+        <div class="workflow-ribbon glass-panel reveal">
+          <div class="workflow-ribbon-head">
+            <span class="pill-badge badge-emerald">بساطة الاستخدام</span>
+            <h3>كيف يعمل «حاضر» معك في 3 خطوات فقط؟</h3>
+          </div>
+          <div class="workflow-steps-grid">
+            <div class="workflow-step">
+              <span class="wf-step-num num-bg-emerald">1</span>
+              <h4>استورد القائمة أو امسح QR</h4>
+              <p>اسحب ملف Word أو PDF لقائمة الطلبة، أو زامنها مباشرة بين الهاتف والويندوز عبر رمز QR بدون إنترنت.</p>
+            </div>
+            <div class="workflow-step">
+              <span class="wf-step-num num-bg-blue">2</span>
+              <h4>سجّل الحضور بثوانٍ وحفظ لحظي</h4>
+              <p>داخل القاعة بلمسة أو سحب خفيف؛ كل نقرة تنحفظ لحظياً في قاعدة بيانات مشفّرة مع تذكير قبل المحاضرة بـ 20 دقيقة.</p>
+            </div>
+            <div class="workflow-step">
+              <span class="wf-step-num num-bg-amber">3</span>
+              <h4>صدّر الكشف وكتب الإنذار رسمياً</h4>
+              <p>بلانك ملوّن يتكيّف تلقائياً (عمودي أو أفقي) + كتب إنذار وفصل رسمية بالفورمة والتواقيع جاهزة للطباعة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- SLIDE 2.5: INTERACTIVE 3D ECOSYSTEM SYNC BRIDGE                     -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <section id="ecosystem-3d" class="section eco3d-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="header-accent accent-emerald"></div>
+          <div>
+            <span class="pill-badge badge-emerald">منظومة ثلاثية الأبعاد • هاتف + حاسوب</span>
+            <h2 class="section-title">سجّل من هاتفك بالقاعة — واطبع من حاسوبك بالمكتب</h2>
+            <p class="section-subtitle">اتصال محلي مشفّر عبر الواي فاي ورمز QR بدون إنترنت وبدون أي خوادم خارجية</p>
+          </div>
+        </div>
+
+        <div class="eco3d-panel glass-panel reveal" id="eco3dPanel" data-sync-mode="dual">
+          <div class="eco3d-floor" aria-hidden="true"></div>
+
+          <div class="eco3d-stage" id="eco3dStage">
+            <!-- 3D Angled Android Phone -->
+            <div class="eco3d-device eco3d-phone-wrap">
+              <div class="eco3d-device-tag tag-emerald">هاتف الأستاذ • Android</div>
+              <div class="eco3d-phone zoomable-phone" data-lightbox-caption="تطبيق حاضر على الأندرويد — وضع مسح رمز QR للمزامنة الفورية">
+                <div class="phone-notch"></div>
+                <div class="glass-glare" aria-hidden="true"></div>
+                <img src="assets/screen-qr-scan.png?v=214" alt="تطبيق حاضر للأندرويد في وضع مسح QR" loading="lazy" decoding="async" />
+              </div>
+            </div>
+
+            <!-- Glowing 3D Data Sync Beam & Holographic QR Scanner Core -->
+            <div class="eco3d-bridge" aria-hidden="true">
+              <div class="eco3d-track">
+                <span class="eco3d-pulse pulse-fwd p1"></span>
+                <span class="eco3d-pulse pulse-fwd p2"></span>
+                <span class="eco3d-pulse pulse-rev p3"></span>
+                <span class="eco3d-pulse pulse-rev p4"></span>
+              </div>
+              <div class="eco3d-qr-core">
+                <div class="eco3d-qr-halo"></div>
+                <div class="eco3d-qr-corners">
+                  <span class="q-c q-tl"></span>
+                  <span class="q-c q-tr"></span>
+                  <span class="q-c q-bl"></span>
+                  <span class="q-c q-br"></span>
+                </div>
+                <div class="eco3d-qr-matrix">
+                  <svg viewBox="0 0 36 36" fill="none">
+                    <!-- Top-left finder -->
+                    <rect x="2" y="2" width="11" height="11" rx="2.5" stroke="#34d399" stroke-width="2.2"/>
+                    <rect x="5.5" y="5.5" width="4" height="4" rx="1" fill="#6ee7b7"/>
+                    <!-- Top-right finder -->
+                    <rect x="23" y="2" width="11" height="11" rx="2.5" stroke="#34d399" stroke-width="2.2"/>
+                    <rect x="26.5" y="5.5" width="4" height="4" rx="1" fill="#6ee7b7"/>
+                    <!-- Bottom-left finder -->
+                    <rect x="2" y="23" width="11" height="11" rx="2.5" stroke="#34d399" stroke-width="2.2"/>
+                    <rect x="5.5" y="26.5" width="4" height="4" rx="1" fill="#6ee7b7"/>
+                    <!-- Center & bottom-right data modules -->
+                    <rect x="16" y="4" width="3.5" height="3.5" rx="0.9" fill="#60a5fa"/>
+                    <rect x="16" y="10" width="3.5" height="3.5" rx="0.9" fill="#34d399"/>
+                    <rect x="4" y="16" width="3.5" height="3.5" rx="0.9" fill="#60a5fa"/>
+                    <rect x="10" y="16" width="3.5" height="3.5" rx="0.9" fill="#34d399"/>
+                    <rect x="16" y="16" width="4" height="4" rx="1" fill="#ffffff"/>
+                    <rect x="23" y="16" width="3.5" height="3.5" rx="0.9" fill="#34d399"/>
+                    <rect x="29.5" y="16" width="3.5" height="3.5" rx="0.9" fill="#60a5fa"/>
+                    <rect x="16" y="23" width="3.5" height="3.5" rx="0.9" fill="#34d399"/>
+                    <rect x="23" y="23" width="4.5" height="4.5" rx="1" fill="#60a5fa"/>
+                    <rect x="29.5" y="23" width="3.5" height="3.5" rx="0.9" fill="#34d399"/>
+                    <rect x="16" y="29.5" width="4" height="3.5" rx="0.9" fill="#60a5fa"/>
+                    <rect x="23" y="29.5" width="3.5" height="3.5" rx="0.9" fill="#34d399"/>
+                    <rect x="29.5" y="29.5" width="3.5" height="3.5" rx="0.9" fill="#ffffff"/>
+                  </svg>
+                  <span class="eco3d-scanline"></span>
+                </div>
+                <span class="eco3d-qr-label">مزامنة QR</span>
+              </div>
+            </div>
+
+            <!-- 3D Angled Windows Laptop -->
+            <div class="eco3d-device eco3d-laptop-wrap">
+              <div class="eco3d-device-tag tag-blue">حاسوب الأستاذ • Windows</div>
+              <div class="eco3d-laptop zoomable-phone" data-lightbox-caption="تطبيق حاضر على الويندوز — المزامنة المباشرة بالـ QR والطباعة الرسمية">
+                <div class="eco3d-laptop-lid">
+                  <div class="laptop-camera"></div>
+                  <div class="eco3d-laptop-screen">
+                    <div class="glass-glare" aria-hidden="true"></div>
+                    <img src="assets/desktop-qr-sync.png?v=214" alt="حاضر للويندوز ومزامنة QR" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+                <div class="eco3d-laptop-base"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Sync Mode Switcher -->
+          <div class="eco3d-controls">
+            <div class="eco3d-mode-pills" role="tablist" aria-label="اتجاه المزامنة ثلاثية الأبعاد">
+              <button type="button" class="eco-mode-btn active" data-mode="dual" data-desc="دمج ذكي ثنائي الاتجاه: يضيف المحاضرات والطلبة والأرشيف الناقص بين الجهازين بدون حذف أي سجل مع لقطة أمان تلقائية.">
+                مزامنة ثنائية ذكية
+              </button>
+              <button type="button" class="eco-mode-btn" data-mode="to-pc" data-desc="من الهاتف إلى الحاسوب: انقل حضور القاعة من موبايلك إلى الويندوز خلال ثانيتين للطباعة وتصدير الكتب الرسمية.">
+                الهاتف ← الحاسوب
+              </button>
+              <button type="button" class="eco-mode-btn" data-mode="to-phone" data-desc="من الحاسوب إلى الهاتف: جهّز قوائم الطلبة والملفات على شاشة الحاسوب الكبيرة وأرسلها فوراً لهاتفك قبل المحاضرة.">
+                الحاسوب ← الهاتف
+              </button>
+            </div>
+            <p class="eco3d-status-desc" id="eco3dDesc">
+              دمج ذكي ثنائي الاتجاه: يضيف المحاضرات والطلبة والأرشيف الناقص بين الجهازين بدون حذف أي سجل مع لقطة أمان تلقائية.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -245,13 +401,13 @@
             <div class="phone-glow glow-emerald"></div>
             <div class="phone-mockup glass-frame zoomable-phone" data-tilt data-lightbox-caption="شاشة القوائم — مجلدات الأقسام ومستوفية للتسليم">
               <div class="phone-notch"></div>
-              <img src="assets/screen-sections.png?v=114" alt="شاشة القوائم في تطبيق حاضر" id="sectionsTourImg" loading="lazy" decoding="async" />
+              <img src="assets/screen-sections.png?v=214" alt="شاشة القوائم في تطبيق حاضر" id="sectionsTourImg" loading="lazy" decoding="async" />
               <span class="zoom-hint" aria-hidden="true">اضغط للتكبير</span>
             </div>
 
             <div class="slide-screen-switcher glass-panel" data-target-img="sectionsTourImg">
-              <button type="button" class="slide-switch-btn active" data-img="assets/screen-sections.png?v=114" data-caption="شاشة القوائم ومجلدات الأقسام">القوائم</button>
-              <button type="button" class="slide-switch-btn" data-img="assets/screen-detail.png?v=114" data-caption="إدارة الطلبة وتثبيت الحالة والملاحظات">تفاصيل الطلبة</button>
+              <button type="button" class="slide-switch-btn active" data-img="assets/screen-sections.png?v=214" data-caption="شاشة القوائم ومجلدات الأقسام">القوائم</button>
+              <button type="button" class="slide-switch-btn" data-img="assets/screen-detail.png?v=214" data-caption="إدارة الطلبة وتثبيت الحالة والملاحظات">تفاصيل الطلبة</button>
             </div>
           </div>
 
@@ -285,9 +441,9 @@
         <div class="section-header reveal">
           <div class="header-accent accent-blue"></div>
           <div>
-            <span class="pill-badge badge-blue">جديد • نسخة الويندوز Beta 0.1.0</span>
+            <span class="pill-badge badge-blue">مُثبّت رسمي للويندوز • 3.97 MB فقط</span>
             <h2 class="section-title">حاضر على حاسوبك — نفس القوة بشاشة أوسع</h2>
-            <p class="section-subtitle">إصدار مكتبي أصلي وسريع للويندوز بنفس قاعدة بيانات الهاتف، مع مزامنة مباشرة عبر رمز QR بدون إنترنت</p>
+            <p class="section-subtitle">إصدار مكتبي أصلي بواجهة تثبيت عربية وحفظ لحظي، بنفس قاعدة بيانات الهاتف، ومزامنة مباشرة عبر رمز QR بدون إنترنت</p>
           </div>
         </div>
 
@@ -317,13 +473,13 @@
             </div>
           </div>
 
-          <div class="desktop-highlights">
+          <div class="desktop-highlights desktop-highlights-4">
             <article class="callout-box accent-emerald">
               <div class="callout-head">
                 <span class="callout-num num-bg-emerald">1</span>
-                <h3>تطابق كامل مع نسخة الأندرويد</h3>
+                <h3>تطابق كامل 1-إلى-1 مع الهاتف</h3>
               </div>
-              <p>نفس الواجهات، القوائم، العقوبات، الأرشيف الدائم، والفورمة الرسمية — تعمل بسلاسة فائقة وبسحب وإفلات مباشر للملفات على الويندوز.</p>
+              <p>نفس الواجهات، القوائم، العقوبات، الأرشيف الدائم، والفورمة الرسمية — مع سحب وإفلات مباشر لملفات الطلبة والشعار.</p>
             </article>
 
             <article class="callout-box accent-blue">
@@ -331,15 +487,23 @@
                 <span class="callout-num num-bg-blue">2</span>
                 <h3>مزامنة فورية عبر QR بدون إنترنت</h3>
               </div>
-              <p>اعرض رمز QR على شاشة الحاسوب وامسحه من هاتفك على نفس شبكة الواي فاي لتزامن القوائم والأرشيف واليوم بالاتجاه الذي تختاره مع لقطة أمان تلقائية.</p>
+              <p>اعرض رمز QR على شاشة الحاسوب وامسحه من هاتفك على نفس شبكة الواي فاي لتزامن القوائم والأرشيف واليوم مع لقطة أمان تلقائية.</p>
             </article>
 
             <article class="callout-box accent-amber">
               <div class="callout-head">
                 <span class="callout-num num-bg-amber">3</span>
-                <h3>نفس ملف النسخة المشفّرة (.hader)</h3>
+                <h3>تثبيت احترافي خفيف (3.97 MB)</h3>
               </div>
-              <p>تبادل ثنائي الاتجاه 100% بين الموبايل والويندوز بنفس التشفير وبخيار الاستبدال الكامل أو إضافة المحتوى الناقص فقط.</p>
+              <p>مُثبّت ويندوز عربي رسمي بدون صلاحيات مسؤول، يستهلك ~30 MB من الذاكرة فقط، مع حفظ لحظي وإلغاء تثبيت بضغطة زر من الإعدادات.</p>
+            </article>
+
+            <article class="callout-box accent-emerald">
+              <div class="callout-head">
+                <span class="callout-num num-bg-emerald">4</span>
+                <h3>بلانك ذكي عمودي/أفقي تلقائي</h3>
+              </div>
+              <p>يضبط عرض الأعمدة تلقائياً ويحوّل الورقة لـ A4 أفقي عند زيادة الأعمدة حتى 18+ عموداً بدون أي خروج عن حدود الورقة في المعاينة وWord وPDF.</p>
             </article>
           </div>
         </div>
@@ -456,13 +620,13 @@
             <div class="phone-glow glow-amber"></div>
             <div class="phone-mockup glass-frame zoomable-phone" data-tilt data-lightbox-caption="شاشة العقوبات والأرشيف الدائم المحمي">
               <div class="phone-notch"></div>
-              <img src="assets/screen-penalties.png?v=114" alt="شاشة العقوبات والأرشيف الدائم في تطبيق حاضر" id="penaltiesTourImg" loading="lazy" decoding="async" />
+              <img src="assets/screen-penalties.png?v=214" alt="شاشة العقوبات والأرشيف الدائم في تطبيق حاضر" id="penaltiesTourImg" loading="lazy" decoding="async" />
               <span class="zoom-hint" aria-hidden="true">اضغط للتكبير</span>
             </div>
 
             <div class="slide-screen-switcher glass-panel" data-target-img="penaltiesTourImg">
-              <button type="button" class="slide-switch-btn active" data-img="assets/screen-penalties.png?v=114" data-caption="العقوبات والأرشيف الدائم المحمي">الأرشيف والعقوبات</button>
-              <button type="button" class="slide-switch-btn" data-img="assets/screen-stats.png?v=114" data-caption="الإحصائيات والرسوم البيانية">الإحصائيات</button>
+              <button type="button" class="slide-switch-btn active" data-img="assets/screen-penalties.png?v=214" data-caption="العقوبات والأرشيف الدائم المحمي">الأرشيف والعقوبات</button>
+              <button type="button" class="slide-switch-btn" data-img="assets/screen-stats.png?v=214" data-caption="الإحصائيات والرسوم البيانية">الإحصائيات</button>
             </div>
           </div>
 
@@ -471,9 +635,9 @@
             <article class="callout-box accent-amber">
               <div class="callout-head">
                 <span class="callout-num num-bg-amber">3</span>
-                <h3>دليل موثّق + تحديث فوري مع الإجازة</h3>
+                <h3>تحديث فوري مع الإجازات وتعديل القواعد</h3>
               </div>
-              <p>كل عقوبة يطلع وياها تواريخ وساعات الغياب بالضبط. وإذا قدّم الطالب إجازة رسمية ليوم أو فترة، تثبّتها كـ (مجاز) وتنلغي العقوبة تلقائياً، وإذا رُفضت يتحول لـ (غائب).</p>
+              <p>كل عقوبة يطلع وياها تواريخ وساعات الغياب بالضبط. وإذا اعتمدت إجازة رسمية أو عدّلت نسبة الفصل، تتحدّث حالة الطالب والبلانك وكتب الفصل تلقائياً بكل مكان خلال لحظة.</p>
             </article>
 
             <article class="callout-box accent-emerald">
@@ -527,7 +691,7 @@
             <div class="phone-glow glow-emerald"></div>
             <div class="phone-mockup glass-frame zoomable-phone" data-tilt data-lightbox-caption="معاينة حية لكشف الحضور الرسمي مع الفورما والألوان والتكبير بإصبعين">
               <div class="phone-notch"></div>
-              <img src="assets/screen-preview.png?v=114" alt="شاشة معاينة البلانك في تطبيق حاضر" loading="lazy" decoding="async" />
+              <img src="assets/screen-preview.png?v=214" alt="شاشة معاينة البلانك في تطبيق حاضر" loading="lazy" decoding="async" />
               <span class="zoom-hint" aria-hidden="true">اضغط للتكبير</span>
             </div>
           </div>
@@ -593,7 +757,7 @@
             <div class="phone-glow glow-blue"></div>
             <div class="phone-mockup glass-frame zoomable-phone" data-tilt data-lightbox-caption="الإعدادات — الفورمة المعتمدة، الأرشيف الدائم، والنسخ الاحتياطي المشفر">
               <div class="phone-notch"></div>
-              <img src="assets/screen-settings.png?v=163" alt="شاشة الإعدادات والأمان في تطبيق حاضر" loading="lazy" decoding="async" />
+              <img src="assets/screen-settings.png?v=214" alt="شاشة الإعدادات والأمان في تطبيق حاضر" loading="lazy" decoding="async" />
               <span class="zoom-hint" aria-hidden="true">اضغط للتكبير</span>
             </div>
           </div>
@@ -654,9 +818,9 @@
               </span>
             </button>
 
-            <!-- Windows (Available — Beta 0.1.0) -->
-            <button type="button" class="platform-tile tile-available tile-win" aria-label="Windows — متوفر الآن Beta 0.1.0">
-              <span class="platform-tooltip tooltip-available">متوفر الآن • 0.1.0 ✓</span>
+            <!-- Windows (Available — 1.2.1) -->
+            <button type="button" class="platform-tile tile-available tile-win" aria-label="Windows — متوفر الآن 1.2.1">
+              <span class="platform-tooltip tooltip-available">متوفر الآن • مُثبّت 1.2.1 ✓</span>
               <span class="platform-orb orb-win">
                 <span class="orb-sheen"></span>
                 <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -722,13 +886,13 @@
               <article class="req-card req-windows">
                 <div class="req-card-head">
                   <span class="news-tag tag-blue">نسخة الويندوز</span>
-                  <span class="req-ver">Beta 0.1.0</span>
+                  <span class="req-ver">v1.2.1 • Setup</span>
                 </div>
                 <ul class="req-list">
                   <li><span>نظام التشغيل</span><strong>Windows 10 (64-bit) أو Windows 11</strong></li>
                   <li><span>المعالج</span><strong>64-bit ثنائي النواة (1.5 GHz فأعلى)</strong></li>
-                  <li><span>الذاكرة (RAM)</span><strong>2 GB فأعلى (يستهلك ~25 MB فقط)</strong></li>
-                  <li><span>المساحة التخزينية</span><strong>50 MB فارغة (ملف exe مستقل بحجم 15 MB)</strong></li>
+                  <li><span>الذاكرة (RAM)</span><strong>2 GB فأعلى (يستهلك ~30 MB فقط)</strong></li>
+                  <li><span>حجم المُثبّت</span><strong>3.97 MB فقط (تثبيت عربي بدون صلاحيات مسؤول)</strong></li>
                   <li><span>متطلبات إضافية</span><strong>لا يتطلب أي برامج إضافية (WebView2 مدمج بالنظام)</strong></li>
                 </ul>
               </article>
@@ -746,7 +910,7 @@
         <div class="closing-card glass-panel reveal">
           <h2 class="closing-signature">أنا حسن وهذا كان حاضر</h2>
           <p class="closing-sub">Hader (حاضر) • تطبيق الأستاذ الجامعي</p>
-          <div class="closing-footer-note">جميع الحقوق محفوظة © 2026 — Hader</div>
+          <div class="closing-footer-note">جميع الحقوق محفوظة © 2026–2027 — Hader</div>
         </div>
       </div>
     </section>
@@ -757,7 +921,7 @@
     <div class="news-modal glass-panel">
       <div class="news-modal-header">
         <div>
-          <span class="pill-badge badge-emerald">Android Beta 1.6.0 R • Windows Beta 0.1.0</span>
+          <span class="pill-badge badge-emerald">Android Signed Release • Windows Setup 1.2.1</span>
           <h2 id="newsModalTitle" class="news-modal-title">إصدارات حاضر</h2>
           <p class="news-modal-sub">سجل النسخ الصادرة على الأندرويد والويندوز</p>
         </div>
@@ -765,6 +929,14 @@
       </div>
 
       <div class="news-modal-body">
+        <article class="news-card">
+          <div class="news-card-head">
+            <span class="news-tag tag-emerald">Android + Windows • الأحدث</span>
+            <span class="news-date">v1.2.1 Release</span>
+          </div>
+          <h3>مُثبّت الويندوز الرسمي (3.97 MB) + توقيع Release دائم للأندرويد</h3>
+          <p>إطلاق مُثبّت ويندوز عربي رسمي بهوية حاضر مع إلغاء تثبيت بضغطة زر، وتوقيع دائم لنسخة الأندرويد، وتخطيط بلانك ذكي عمودي/أفقي تلقائي، مع مزامنة فورية لكتب الفصل والعقوبات عند تعديل أي قاعدة نسبة.</p>
+        </article>
         <article class="news-card">
           <div class="news-card-head">
             <span class="news-tag tag-blue">Windows • جديد</span>
@@ -831,6 +1003,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=165"></script>
+  <script src="script.js?v=210"></script>
 </body>
 </html>
