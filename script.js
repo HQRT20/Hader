@@ -340,6 +340,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function getCurrentSlideIndex() {
     const scrollTop = window.scrollY || window.pageYOffset || 0;
+    const docHeight = document.documentElement.scrollHeight;
+    if (slideList.length > 0 && scrollTop + window.innerHeight >= docHeight - 24) {
+      return slideList.length - 1;
+    }
     let idx = 0;
     slideList.forEach((sec, i) => {
       if (scrollTop >= sec.offsetTop - 260) idx = i;

@@ -1839,17 +1839,51 @@ body {
     bottom: 12px;
     left: 50%;
     transform: translateX(-50%);
+    max-width: calc(100vw - 16px);
   }
 }
+
+@media (max-width: 640px) {
+  .screen-switcher {
     padding: 5px;
     width: 100%;
     max-width: 340px;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .switch-btn {
     flex: 1 1 auto;
     font-size: 0.76rem;
     padding: 7px 8px;
+  }
+
+  .presentation-bar {
+    gap: 4px;
+    padding: 5px 8px;
+  }
+
+  .pres-btn {
+    font-size: 0.74rem;
+    height: 30px;
+    padding: 0 9px;
+  }
+
+  .pres-counter {
+    font-size: 0.74rem;
+    padding: 0 4px;
+  }
+
+  .slide-screen-switcher {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 18px;
+  }
+
+  .slide-switch-btn {
+    font-size: 0.76rem;
+    padding: 6px 10px;
   }
 
   .faq-question {
@@ -1888,7 +1922,7 @@ body {
 
   .closing-section {
     padding-top: 24px;
-    padding-bottom: 72px;
+    padding-bottom: 84px;
   }
 
   .closing-card {
