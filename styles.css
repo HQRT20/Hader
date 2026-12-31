@@ -1803,13 +1803,17 @@ body {
   font-family: inherit;
   font-size: 0.8rem;
   font-weight: 700;
-  height: 32px;
-  padding: 0 11px;
+  height: 34px;
+  padding: 0 12px;
   border-radius: 999px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
@@ -1859,19 +1863,22 @@ body {
   }
 
   .presentation-bar {
-    gap: 4px;
-    padding: 5px 8px;
+    gap: 6px;
+    padding: 6px 10px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    max-width: calc(100vw - 20px);
   }
 
   .pres-btn {
-    font-size: 0.74rem;
-    height: 30px;
-    padding: 0 9px;
+    font-size: 0.78rem;
+    height: 34px;
+    padding: 0 12px;
+    white-space: nowrap;
   }
 
   .pres-counter {
-    font-size: 0.74rem;
-    padding: 0 4px;
+    font-size: 0.78rem;
+    padding: 0 6px;
   }
 
   .slide-screen-switcher {
@@ -1884,6 +1891,7 @@ body {
   .slide-switch-btn {
     font-size: 0.76rem;
     padding: 6px 10px;
+    white-space: nowrap;
   }
 
   .faq-question {
@@ -1896,33 +1904,41 @@ body {
   }
 
   .platforms-wrap {
-    padding: 32px 16px 36px;
+    padding: 28px 14px 32px;
   }
 
   .platforms-row {
-    gap: 14px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
   }
 
   .platform-tile {
-    width: 128px;
-    padding: 18px 12px 14px;
-    border-radius: 22px;
+    width: 100%;
+    min-width: 0;
+    padding: 14px 8px 12px;
+    border-radius: 20px;
   }
 
   .platform-orb {
-    width: 60px;
-    height: 60px;
-    border-radius: 18px;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
   }
 
   .platform-orb svg {
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .platform-name {
+    font-size: 0.82rem;
   }
 
   .closing-section {
     padding-top: 24px;
-    padding-bottom: 84px;
+    padding-bottom: 92px;
   }
 
   .closing-card {
@@ -1936,6 +1952,13 @@ body {
   .phone-glow {
     width: 220px;
     height: 340px;
+  }
+}
+
+/* Small Phones (<= 480px) */
+@media (max-width: 480px) {
+  #presFullscreenBtn {
+    display: none;
   }
 }
 
@@ -1956,9 +1979,19 @@ body {
     height: 1px;
   }
 
+  .platforms-row {
+    gap: 8px;
+  }
+
   .platform-tile {
-    width: calc(50% - 8px);
-    min-width: 118px;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 6px 10px;
+  }
+
+  .platform-orb {
+    width: 46px;
+    height: 46px;
   }
 
   .share-morph-wrap.expanded .mline-1 { width: 32px; }
