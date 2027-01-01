@@ -126,8 +126,8 @@ document.addEventListener("DOMContentLoaded", () => {
     shareSiteBtn.addEventListener("click", async () => {
       const url = window.location.href;
       const shareData = {
-        title: "حاضر — Hader | منظومة الأستاذ الجامعي الذكية",
-        text: "تعرّف على تطبيق حاضر (Hader) لإدارة حضور الطلبة والإنذارات وتصدير سجلات القسم.",
+        title: "حاضرون أكاديمي — Haderon Academy | منظومة الأستاذ الجامعي الذكية",
+        text: "تعرّف على تطبيق حاضرون أكاديمي (Haderon Academy) لإدارة حضور الطلبة والإنذارات وتصدير سجلات القسم.",
         url,
       };
       try {
